@@ -188,5 +188,10 @@ edit_on_github_projects = {
 edit_on_github_branch = 'master'
 
 html_context = {
-    'slack_url': 'https://join.slack.com/t/mynewt/shared_invite/enQtNjA1MTg0NzgyNzg3LTcyMmZiOGQzOGMxM2U4ODFmMTIwNjNmYTE5Y2UwYjQwZWIxNTE0MTUzY2JmMTEzOWFjYWZkNGM0YmM4MzAxNWQ'
+    'slack_url': 'https://join.slack.com/t/mynewt/shared_invite/enQtNjA1MTg0NzgyNzg3LTcyMmZiOGQzOGMxM2U4ODFmMTIwNjNmYTE5Y2UwYjQwZWIxNTE0MTUzY2JmMTEzOWFjYWZkNGM0YmM4MzAxNWQ',
+    # "Latest News" for the banner, set by mynewt-site build.py from its
+    # mkdocs.yml so that it is maintained in one place only
+    'news_text': os.environ.get('MYNEWT_NEWS_TEXT'),
+    'news_url': os.environ.get('MYNEWT_NEWS_URL', '/download'),
+    'news_date': os.environ.get('MYNEWT_NEWS_DATE'),
 }

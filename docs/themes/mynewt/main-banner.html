@@ -8,7 +8,11 @@
         </div>
         <div class="news-cell">
             <div class="well">
-                <h4>Latest News:</h4> <a href="/download">Apache Mynewt 1.15.0, Apache NimBLE 1.10.0 </a> released July 21, 2026)
+                {% if news_text %}
+                <h4>Latest News:</h4> <a href="{{ news_url }}">{{ news_text }} </a> released ({{ news_date }})
+                {% else %}
+                <h4>Latest News:</h4> See <a href="{{ news_url }}">downloads</a> for the latest releases
+                {% endif %}
             </div>
         </div>
     </div>
