@@ -48,7 +48,7 @@ excerpt for this function is shown below:
     {
         int rc;
         struct os_dev *dev;
-        struct bno055_cfg bcfg;
+        struct bno055_cfg bcfg = {0};
 
         dev = (struct os_dev *) os_dev_open("bno055_0", OS_TIMEOUT_NEVER, NULL);
         assert(dev != NULL);
@@ -61,6 +61,7 @@ excerpt for this function is shown below:
         bcfg.bc_pwr_mode = BNO055_PWR_MODE_NORMAL;
         bcfg.bc_acc_bw = BNO055_ACC_CFG_BW_125HZ;
         bcfg.bc_acc_range =  BNO055_ACC_CFG_RNG_16G;
+        bcfg.bc_use_ext_xtal = 1;
         bcfg.bc_mask = SENSOR_TYPE_ACCELEROMETER|
                        SENSOR_TYPE_MAGNETIC_FIELD|
                        SENSOR_TYPE_GYROSCOPE|
@@ -81,7 +82,7 @@ Changing the Default Configuration
 
 To change the default configuration, you can directly edit the fields in
 the ``config_bno055_sensor()`` function in the
-``hw/sensor/creator/sensor_creator.c`` file or add code to your
+``hw/sensor/creator/src/sensor_creator.c`` file or add code to your
 application to reconfigure the sensor during application initialization.
 
 This tutorial shows you how to add the code to the
@@ -107,7 +108,7 @@ Step 2: Adding a New Configuration Function
 
 Add the ``sensors_test_config_bno055()`` function and copy the code from
 the ``config_bno055_sensor()`` function in the
-``hw/sensor/creator/sensor_creator.c`` file to the body of the
+``hw/sensor/creator/src/sensor_creator.c`` file to the body of the
 ``sensors_test_config_bno055()`` function. The content of the
 ``sensors_test_config_bno055()`` function should look like the example
 below:
@@ -119,7 +120,7 @@ below:
     {
         int rc;
         struct os_dev *dev;
-        struct bno055_cfg bcfg;
+        struct bno055_cfg bcfg = {0};
 
         dev = (struct os_dev *) os_dev_open("bno055_0", OS_TIMEOUT_NEVER, NULL);
         assert(dev != NULL);
@@ -179,16 +180,16 @@ initialization setting values:
 .. end
 
 
-Step 4: Calling the Configuration Function From main()
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Step 4: Calling the Configuration Function From mynewt_main()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Add the ``int rc`` declaration and the call to the
-``sensors_test_config_bno055()`` function in ``main()``:
+``sensors_test_config_bno055()`` function in ``mynewt_main()``:
 
 .. code-block:: c
 
     int
-    main(int argc, char **argv)
+    mynewt_main(int argc, char **argv)
     {
 
         /* Add rc for the return value from sensors_test_config_bno055() */

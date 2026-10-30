@@ -68,9 +68,9 @@ before continuing with one of the tutorials.
 -  Have a computer to build a Mynewt application and connect to the
    board over USB.
 -  Have a Micro-USB cable to connect the board and the computer.
--  Install the newt tool and toolchains ( See :doc:`Basic Setup <../../../get_started/index>` ).
--  Read the Mynewt OS :doc:`Concepts <../../../concepts>` section.
+-  Install the newt tool and toolchains ( See :doc:`Basic Setup <../../get_started/index>` ).
+-  Read the Mynewt OS :doc:`Concepts <../../concepts>` section.
 -  Create a project space (directory structure) and populate it with the core
    code repository (apache-mynewt-core) explained in :doc:`Creating Your First
-   Project <../../../get_started/project_create>`
+   Project <../../get_started/project_create>`
 -  Work through one of the :doc:`Blinky Tutorials <../blinky/blinky>`

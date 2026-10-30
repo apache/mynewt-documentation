@@ -22,7 +22,7 @@ This tutorial shows you how to:
 Prerequisites
 ~~~~~~~~~~~~~
 
--  Meet the prerequisites listed in :doc:`Sensor Tutorials <sensors>`
+-  Meet the prerequisites listed in :doc:`Sensor Tutorials <sensors_framework>`
 -  Understand how to :doc:`add an offboard sensor <sensor_nrf52_bno055>`,
    we wont be covering bootloader and application console connection here.
 -  Have a Nordic nRF52-DK board.
@@ -91,9 +91,9 @@ build\_profile variables for the target:
 .. code-block:: console
 
 
-    $ newt target set nrf52_drv2605_test app=@apache-mynewt-core/apps/sensors_test bsp=@apache-mynewt-core/hw/bsp/nrf52dk build_profile=debug
+    $ newt target set nrf52_drv2605_test app=@apache-mynewt-core/apps/sensors_test bsp=@apache-mynewt-core/hw/bsp/nordic_pca10040 build_profile=debug
     Target targets/nrf52_drv2605_test successfully set target.app to @apache-mynewt-core/apps/sensors_test
-    Target targets/nrf52_drv2605_test successfully set target.bsp to @apache-mynewt-core/hw/bsp/nrf52dk
+    Target targets/nrf52_drv2605_test successfully set target.bsp to @apache-mynewt-core/hw/bsp/nordic_pca10040
     Target targets/nrf52_drv2605_test successfully set target.build_profile to debug
 
     $
