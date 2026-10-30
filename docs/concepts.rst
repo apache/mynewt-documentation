@@ -70,8 +70,11 @@ throughout the system by using the ``@`` specifier.
 By default, the ``@apache-mynewt-core`` repository is included in every
 project. Apache Mynewt Core contains all the base functionality of the
 Apache Mynewt Operating System, including the Real Time Kernel,
-Bluetooth Networking Stack, Flash File System, Console, Shell and
-Bootloader.
+Hardware Abstraction Layer, drivers, Flash File Systems, Console and
+Shell. The Bluetooth Networking Stack (``@apache-mynewt-nimble``) and
+the Bootloader (``@mcuboot``) are maintained in separate repositories
+which are pulled in automatically as dependencies of
+``@apache-mynewt-core``.
 
 *NOTE:* Any project can be converted into a repository by providing it
 with a ``repository.yml`` file and putting it up onto Github. More
@@ -103,9 +106,9 @@ directory. Here is a sample ``pkg.yml`` file for the blinky applicaton:
     pkg.keywords:
 
     pkg.deps:
-        - "@apache-mynewt-core/libs/os"
+        - "@apache-mynewt-core/kernel/os"
         - "@apache-mynewt-core/hw/hal"
-        - "@apache-mynewt-core/libs/console/full"
+        - "@apache-mynewt-core/sys/console"
 
 Packages have a few features worth noting:
 
@@ -136,7 +139,8 @@ at the base of your project. Most targets consist of:
 
 -  ``app``: The application to build.
 -  ``bsp``: The board support package to combine with that application
--  ``build_profile``: Either ``debug`` or ``optimized``.
+-  ``build_profile``: Any build profile defined by the compiler package,
+   e.g. ``default``, ``debug``, ``optimized`` or ``speed``.
 
 Targets can also have additional items specified, including:
 
@@ -166,16 +170,26 @@ issuing:
       create      Create a target
       delete      Delete target
       dep         View target's dependency graph
+      depviz      Output dependency graph in DOT format
+      env         Print target environmental variables
+      info        Show packages with global cflags
+      list        List available targets
+      logcfg      View a target's log configuration
       revdep      View target's reverse-dependency graph
+      revdepviz   Output reverse-dependency graph in DOT format
       set         Set target configuration variable
       show        View target configuration variables
+      sysdown     View a target's sysdown configuration
+      sysinit     View a target's sysinit configuration
 
     Global Flags:
+          --escape            Apply Windows escapes to shell commands
       -h, --help              Help for newt commands
-      -j, --jobs int          Number of concurrent build jobs (default 2)
+      -j, --jobs int          Number of concurrent build jobs (0 = number of CPUs) (default 8)
       -l, --loglevel string   Log level (default "WARN")
       -o, --outfile string    Filename to tee output to
       -q, --quiet             Be quiet; only display error output
+          --shallow int       Use shallow clone for git repositories up to specified number of commits
       -s, --silent            Be silent; don't output anything
       -v, --verbose           Enable verbose output when executing commands
 
@@ -190,15 +204,15 @@ Additional help topics:
 
     $ newt target config show <target-name>
     ...
-    * PACKAGE: sys/stats
+    * PACKAGE: sys/stats/full
       * Setting: STATS_CLI
         * Description: Expose the "stat" shell command.
         * Value: 0
       * Setting: STATS_NAMES
         * Description: Include and report the textual name of each statistic.
         * Value: 0
-      * Setting: STATS_NEWTMGR
-        * Description: Expose the "stat" newtmgr command.
+      * Setting: STATS_MGMT
+        * Description: Enable stats management over SMP
         * Value: 0
     ...
     $
