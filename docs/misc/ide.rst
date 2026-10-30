@@ -193,7 +193,7 @@ The following tasks are defined in this example:
 3. **create_arduino_blinky**: Runs the
    ``newt create-image arduino_blinky`` command to create the image
    file.
-4. **debug_arduino_blinky**: Runs the ``newt build arduino_blinky -n``
+4. **debug_arduino_blinky**: Runs the ``newt debug arduino_blinky -n``
    command to debug the arduino_blinky target. The ``-n`` flag is
    specified to start only the GDB server and not the GDB client. We
    will launch the GDB client from Visual Studio Code.
@@ -285,7 +285,7 @@ following definitions, and press 'Ctrl-S' to save the file.
                 "executable": "${workspaceRoot}\\bin\\targets\\arduino_blinky\\app\\apps\\blinky\\blinky.elf",
                 "target": ":3333",
                 "cwd": "${workspaceRoot}",
-                "gdbpath": "C:\\Program Files (x86)\\GNU Tools ARM Embedded\\4.9 2015q2\\bin\\arm-none-eabi-gdb.exe",
+                "gdbpath": "C:\\<path to Arm GNU Toolchain>\\bin\\arm-none-eabi-gdb.exe",
                 "remote": true
 
             }
