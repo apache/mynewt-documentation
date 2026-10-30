@@ -54,9 +54,11 @@ the libraries and applications that the repo contains.
 
 A new project automatically depends on the Apache Mynewt core repo
 (``apache-mynewt-core``). The core repo contains the Apache Mynewt
-operating system, NimBLE stack, and other system libraries. Later, our
-app may need packages from additional repos, but for now the core repo
-suits our needs.
+operating system and other system libraries. The core repo in turn
+depends on the ``apache-mynewt-nimble`` repo (the NimBLE stack) and the
+``mcuboot`` repo (the bootloader), which are downloaded automatically.
+Later, our app may need packages from additional repos, but for now
+these repos suit our needs.
 
 We download the dependent repos using the ``newt upgrade`` command:
 
@@ -150,13 +152,17 @@ packages to the app's dependency list in ``apps/ble_app/pkg.yml``:
         - "@apache-mynewt-nimble/nimble/host/store/config"
         - "@apache-mynewt-nimble/nimble/transport"
 
-To enable a combined host-controller in the app set correct transport which will include
-NimBLE controller into build. For this update ``apps/ble_app/syscfg.yml``
+The ``nimble/transport`` package includes the NimBLE controller in the
+build when a combined host-controller is used. This is the default
+configuration (both ``BLE_TRANSPORT_HS`` and ``BLE_TRANSPORT_LL`` are set
+to ``native``), so no additional settings are needed. For reference, the
+equivalent explicit configuration in ``apps/ble_app/syscfg.yml`` is:
 
 .. code-block:: console
 
     syscfg.vals:
-            BLE_HCI_TRANSPORT: builtin
+            BLE_TRANSPORT_HS: native
+            BLE_TRANSPORT_LL: native
 
 Your `main.c` will also need to include the nimble host header:
 

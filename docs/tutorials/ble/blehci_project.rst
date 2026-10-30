@@ -187,18 +187,20 @@ In a different terminal, attach the blehci device to the BlueZ daemon
     Device index 1 attached
 
 The baud rate used to connect to the controller may be changed by
-overriding the default value of 1000000 in the
-``net/nimble/transport/uart/syscfg.yml``. Settings in the serial
-transport ``syscfg.yml`` file can be overridden by a higher priority
-package such as the application. So, for example, you may set the
-``BLE_HCI_UART_BAUD`` to a different value in
-``apps/blehci/syscfg.yml``.
+overriding the default value of 1000000 of the
+``BLE_TRANSPORT_UART_BAUDRATE`` setting defined in
+``@apache-mynewt-nimble/nimble/transport/uart/syscfg.yml``. Settings in
+the serial transport ``syscfg.yml`` file can be overridden by a higher
+priority package such as the target. So, for example, you may set the
+baud rate to a different value with
+``newt target amend myble2 syscfg=BLE_TRANSPORT_UART_BAUDRATE=115200``.
 
 If there is no CTS/RTS lines present in the test environment, flow
 control should be turned off. This can be done with -N option for
 btattach. **Note:** -N option came with BlueZ ver 5.44. 
-Also, modify the value of ``BLE_HCI_UART_FLOW_CTRL`` in the 
-``nimble/transport/uart/syscfg.yml`` to ``HAL_UART_FLOW_CTL_NONE``.
+Also, set ``BLE_TRANSPORT_UART_FLOW_CONTROL`` to ``off`` in the target
+syscfg, e.g.
+``newt target amend myble2 syscfg=BLE_TRANSPORT_UART_FLOW_CONTROL=off``.
 
 Start btmgmt to send commands
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
