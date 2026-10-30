@@ -19,7 +19,7 @@ interrupt context is that other interrupts and high priority tasks are
 not blocked waiting for the interrupt handler to complete processing. A
 task can also access other OS facilities and sleep.
 
-This tutorial assumes that you have read about :doc:`Event Queues <../../../os/core_os/event_queue/event_queue>`, the :doc:`Hardware Abstraction Layer <../../../os/modules/hal/hal>`, and :doc:`OS Callouts <../../../os/core_os/callout/callout>` in the OS User’s Guide.
+This tutorial assumes that you have read about :doc:`Event Queues <../../os/core_os/event_queue/event_queue>`, the :doc:`Hardware Abstraction Layer <../../os/modules/hal/hal>`, and :doc:`OS Callouts <../../os/core_os/callout/callout>` in the OS User's Guide.
 
 This tutorial shows you how to create an application that uses events
 for:
@@ -85,9 +85,9 @@ Create the ``pkg.yml`` file for the application:
    pkg.type: app
 
    pkg.deps:
-       - kernel/os
-       - hw/hal
-       - sys/console/stub
+       - "@apache-mynewt-core/kernel/os"
+       - "@apache-mynewt-core/hw/hal"
+       - "@apache-mynewt-core/sys/console/stub"
 
 Application Task Generated Events
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -286,7 +286,7 @@ Declare and initialize the ``gpio_ev`` event with the
 
 .. code-block:: c
 
-   static struct os_event gpio_ev {
+   static struct os_event gpio_ev = {
        .ev_cb = my_interrupt_ev_cb,
    };
 

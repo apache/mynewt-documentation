@@ -519,7 +519,7 @@ the default networking memory pool, msys_1.
     
     Prints all mbufs in the first msys pool.  Both allocated and unallocated mbufs
     are printed.
-    (gdb) mn_msys1_free_print
+    (gdb) mn_msys1_free_list
     Mbuf addr: 0x20002138
      ....
     Mbuf addr: 0x20002b7c

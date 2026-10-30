@@ -28,7 +28,7 @@ Software needed
 
 -  Download `SEGGER's SystemView
    app <https://www.segger.com/downloads/free-utilities/>`__.
--  Copy the description file from sys/sysview/SYSVIEW\_Mynewt.txt to the
+-  Copy the description file from ``sys/sysview/SYSVIEW_Apache Mynewt.txt`` to the
    /Description/ directory of SystemView
 
 Setup the target

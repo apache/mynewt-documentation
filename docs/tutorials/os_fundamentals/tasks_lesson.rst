@@ -23,7 +23,7 @@ complete the
 guide and the
 :doc:`Blinky <../blinky/arduino_zero>`
 tutorial. Furthermore, it may be helpful to take a peek at the :doc:`task
-documentation <../../../os/core_os/task/task>` for
+documentation <../../os/core_os/task/task>` for
 additional insights.
 
 Equipment
@@ -211,7 +211,7 @@ mytask:
 .. code-block:: c
 
    /* My Task */
-   struct os_task mytask
+   struct os_task mytask;
    /* My Task Stack */
    #define MYTASK_STACK_SIZE OS_STACK_ALIGN(256)
    os_stack_t mytask_stack[MYTASK_STACK_SIZE];
@@ -267,7 +267,7 @@ which is defined in the MCU, by the number of seconds we wish to delay.
        hal_gpio_init_out(g_led_pin, 1);
 
        while (1) {
-           t = os_sched_get_current_t:ask();
+           t = os_sched_get_current_task();
            assert(t->t_func == work_task_handler);
            /* Do work... */
            int i;
