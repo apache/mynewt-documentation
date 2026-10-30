@@ -84,19 +84,18 @@ do not need to include the ``net/oic`` package as a dependency in this
 package.
 
 .. code-block:: yaml
-   :emphasize-lines: 10, 11
-   
-    pkg.deps: 
-        - kernel/os
-        - net/nimble/controller 
-        - net/nimble/host 
-        - net/nimble/host/services/gap 
-        - net/nimble/host/services/gatt
-        - net/nimble/host/store/ram 
-        - net/nimble/transport/ram
+   :emphasize-lines: 9, 10
+
+    pkg.deps:
+        - "@apache-mynewt-core/kernel/os"
+        - "@apache-mynewt-nimble/nimble/host"
+        - "@apache-mynewt-nimble/nimble/host/services/gap"
+        - "@apache-mynewt-nimble/nimble/host/services/gatt"
+        - "@apache-mynewt-nimble/nimble/host/store/config"
+        - "@apache-mynewt-nimble/nimble/transport"
              ...
-        - hw/sensor
-        - hw/sensor/creator
+        - "@apache-mynewt-core/hw/sensor"
+        - "@apache-mynewt-core/hw/sensor/creator"
 
 
 Step 3: Setting Syscfg Values to Enable OIC Support
@@ -107,7 +106,7 @@ Add the following setting values to ``syscfg.vals`` in the
 ``syscfg.yml`` file:
 
 -  ``SENSOR_OIC: 1``: This setting enables OIC sensor support in the
-   ``hw/sensors`` package.
+   ``hw/sensor`` package.
 -  ``OC_SERVER: 1`` : This setting enables OIC server support in the
    ``net/oic`` package.
 -  ``FLOAT_USER: 1``: This setting enables floating pointing support in
@@ -171,7 +170,7 @@ Make the following modifications to the ``omgr_app_init()`` function:
 The lines to delete are highlighted below:
 
 .. code-block:: c
-   :emphasize-lines: 4, 6, 7, 8, 10, 11, 12, 13, 15, 16, 17, 18, 19
+   :emphasize-lines: 4, 6, 7, 8, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20
 
      static void 
      omgr_app_init(void) 
@@ -183,14 +182,15 @@ The lines to delete are highlighted below:
                        NULL);
 
          res = oc_new_resource("/light/1", 1, 0);
-         oc_resource_bind_resource_type(res, "oic.r.light");
-         oc_resource_bind_resource_interface(res, OC_IF_RW);
-         oc_resource_set_default_interface(res, OC_IF_RW);
+         oc_resource_bind_resource_type(res, "oic.r.switch.binary");
+         oc_resource_bind_resource_interface(res, OC_IF_A);
+         oc_resource_set_default_interface(res, OC_IF_A);
 
          oc_resource_set_discoverable(res);
          oc_resource_set_periodic_observable(res, 1);
          oc_resource_set_request_handler(res, OC_GET, app_get_light);
          oc_resource_set_request_handler(res, OC_PUT, app_set_light);
+         oc_resource_set_request_handler(res, OC_POST, app_set_light);
          oc_add_resource(res);
 
      }
@@ -266,9 +266,9 @@ build\_profile variables for the target.
 .. code-block:: console
 
 
-    $ newt target set nrf52_bleprph_oic_bno055 app=@apache-mynewt-core/apps/bleprph_oic_sensor bsp=@apache-mynewt-core/hw/bsp/nrf52dk build_profile=debug
+    $ newt target set nrf52_bleprph_oic_bno055 app=@apache-mynewt-core/apps/bleprph_oic_sensor bsp=@apache-mynewt-core/hw/bsp/nordic_pca10040 build_profile=debug
     Target targets/nrf52_bleprph_oic_bno055 successfully set target.app to @apache-mynewt-core/apps/bleprph_oic_sensor
-    Target targets/nrf52_bleprph_oic_bno055 successfully set target.bsp to @apache-mynewt-core/hw/bsp/nrf52dk
+    Target targets/nrf52_bleprph_oic_bno055 successfully set target.bsp to @apache-mynewt-core/hw/bsp/nordic_pca10040
     Target targets/nrf52_bleprph_oic_bno055 successfully set target.build_profile to debug
     $
 
@@ -295,7 +295,7 @@ Perform the following steps to reboot the board with the new images:
 
 1. Connect the BNO055 sensor to the nRF52-DK board. See the :doc:`Enabling an
    Off-Board Sensor in an Existing Application
-   Tutorial <sensor_offboard_config>` for
+   Tutorial <sensor_nrf52_bno055>` for
    instructions.
 
    **Note**: You do not need the serial connection from your computer
@@ -306,7 +306,7 @@ Perform the following steps to reboot the board with the new images:
    should already have this target built from the :doc:`Enabling an Off-Board
    Sensor in an Existing Application
    Tutorial <sensor_nrf52_bno055>`
-3. Run the ``newt load nrf52_bno055_oic_test`` command to load the
+3. Run the ``newt load nrf52_bleprph_oic_bno055`` command to load the
    application image.
 4. Power the device OFF and ON to reboot.
 

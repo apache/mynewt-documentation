@@ -57,7 +57,7 @@ Make sure it is added as *primary* service.
                 .flags = BLE_GATT_CHR_F_READ | BLE_GATT_CHR_F_READ_ENC,
             }, {
                 /*** Characteristic: Static value. */
-                .uuid = &gatt_svr_chr_sec_test_static_uuid,.u
+                .uuid = &gatt_svr_chr_sec_test_static_uuid.u,
                 .access_cb = gatt_svr_chr_access_sec_test,
                 .flags = BLE_GATT_CHR_F_READ |
                          BLE_GATT_CHR_F_WRITE | BLE_GATT_CHR_F_WRITE_ENC,
@@ -106,7 +106,7 @@ Next we need to tell the GATT Server how to handle requests for CO2 readings :
         case CO2_SNS_TYPE:
             assert(ctxt->op == BLE_GATT_ACCESS_OP_READ_CHR);
             rc = os_mbuf_append(ctxt->om, CO2_SNS_STRING, sizeof CO2_SNS_STRING);
-            BLEPRPH_LOG(INFO, "CO2 SENSOR TYPE READ: %s\n", CO2_SNS_STRING);
+            MODLOG_DFLT(INFO, "CO2 SENSOR TYPE READ: %s\n", CO2_SNS_STRING);
             return rc == 0 ? 0 : BLE_ATT_ERR_INSUFFICIENT_RES;
 
         case CO2_SNS_VAL:
@@ -141,7 +141,7 @@ We'll need a task handler with an event queue for the CO2 readings.
     struct os_task co2_task;
     bssnz_t os_stack_t co2_stack[CO2_STACK_SIZE];
 
-And of course we'll need to go to our ``main()`` and do all the standard task and event setup we normally do by adding the following:
+And of course we'll need to go to our ``mynewt_main()`` and do all the standard task and event setup we normally do by adding the following:
 
 .. code-block:: c
 
