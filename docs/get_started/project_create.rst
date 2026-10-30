@@ -154,170 +154,193 @@ progress.
 .. code-block:: console
 
     $ newt upgrade
-    Downloading repository mynewt-core (commit: master) ...
-    Downloading repository mynewt-mcumgr (commit: master) ...
-    Downloading repository mynewt-nimble (commit: master) ...
-    Downloading repository mcuboot (commit: master) from ...
-    Making the following changes to the project:
-    apache-mynewt-core successfully upgraded to version 1.7.0
-    apache-mynewt-nimble successfully upgraded to version 1.2.0
-    mcuboot successfully upgraded to version 1.3.1
+    Upgrading apache-mynewt-core to version 1.15.0
+    Upgrading apache-mynewt-mcumgr to version 0.7.0
+    Upgrading apache-mynewt-nimble to version 1.10.0
+    Upgrading mcuboot to version 2.1.0
 
 View the core of the Apache Mynewt OS that is downloaded into your local
 directory.
 
-(The actual output will depend on what is in the latest 'master' branch)
+(The actual output depends on the version you upgraded to; the listing
+below is from release 1.15.0)
 
 .. code-block:: console
 
-    $ repos/apache-mynewt-core/
-    ├── apps
-    │   ├── bleprph_oic
-    │   ├── blesplit
-    │   ├── bleuart
-    │   ├── bsncent
-    │   ├── bsnprph
-    │   ├── bus_test
-    │   ├── coremark
-    │   ├── crypto_test
-    │   ├── ffs2native
-    │   ├── flash_loader
-    │   ├── iptest
-    │   ├── lora_app_shell
-    │   ├── loraping
-    │   ├── lorashell
-    │   ├── metrics
-    │   ├── ocf_sample
-    │   ├── pwm_test
-    │   ├── sensors_test
-    │   ├── slinky
-    │   ├── slinky_oic
-    │   ├── spitest
-    │   ├── splitty
-    │   ├── testbench
-    │   ├── timtest
-    │   └── trng_test
-    ├── boot
-    │   ├── split
-    │   └── split_app
-    ├── CODING_STANDARDS.md
-    ├── compiler
-    │   ├── arc
-    │   ├── arm-none-eabi-m0
-    │   ├── arm-none-eabi-m3
-    │   ├── arm-none-eabi-m33
-    │   ├── arm-none-eabi-m4
-    │   ├── arm-none-eabi-m7
-    │   ├── gdbmacros
-    │   ├── mips
-    │   ├── riscv64
-    │   ├── sim
-    │   ├── sim-armv7
-    │   ├── sim-mips
-    │   └── xc32
-    ├── crypto
-    │   ├── mbedtls
-    │   └── tinycrypt
-    ├── docs
-    │   ├── conf.py
-    │   ├── doxygen.xml
-    │   ├── index.rst
-    │   ├── Makefile
-    │   ├── os
-    │   └── README.rst
-    ├── encoding
-    │   ├── base64
-    │   ├── cborattr
-    │   ├── json
-    │   └── tinycbor
-    ├── fs
-    │   ├── disk
-    │   ├── fatfs
-    │   ├── fcb
-    │   ├── fcb2
-    │   ├── fs
-    │   └── nffs
-    ├── hw
-    │   ├── battery
-    │   ├── bsp
-    │   ├── bus
-    │   ├── charge-control
-    │   ├── cmsis-core
-    │   ├── drivers
-    │   ├── hal
-    │   ├── mcu
-    │   ├── mips-hal
-    │   ├── scripts
-    │   ├── sensor
-    │   └── util
-    ├── kernel
-    │   ├── os
-    │   └── sim
-    ├── libc
-    │   └── baselibc
-    ├── LICENSE
-    ├── mgmt
-    │   ├── imgmgr
-    │   ├── mgmt
-    │   ├── newtmgr
-    │   └── oicmgr
-    ├── net
-    │   ├── ip
-    │   ├── lora
-    │   ├── mqtt
-    │   ├── oic
-    │   └── wifi
-    ├── NOTICE
-    ├── project.yml
-    ├── README.md
-    ├── RELEASE_NOTES.md
-    ├── repository.yml
-    ├── sys
-    │   ├── config
-    │   ├── console
-    │   ├── coredump
-    │   ├── defs
-    │   ├── fault
-    │   ├── flash_map
-    │   ├── id
-    │   ├── log
-    │   ├── metrics
-    │   ├── mfg
-    │   ├── reboot
-    │   ├── shell
-    │   ├── stats
-    │   ├── sys
-    │   ├── sysdown
-    │   ├── sysinit
-    │   └── sysview
-    ├── targets
-    │   └── unittest
-    ├── test
-    │   ├── crash_test
-    │   ├── flash_test
-    │   ├── i2c_scan
-    │   ├── runtest
-    │   ├── spiflash_stress_test
-    │   └── testutil
-    ├── time
-    │   ├── datetime
-    │   ├── timepersist
-    │   └── timesched
-    ├── uncrustify.cfg
-    ├── util
-    │   ├── cbmem
-    │   ├── cmdarg
-    │   ├── crc
-    │   ├── debounce
-    │   ├── easing
-    │   ├── mem
-    │   ├── parse
-    │   ├── rwlock
-    │   ├── streamer
-    │   └── taskpool
-    └── version.yml
+    $ tree -L 2 repos/apache-mynewt-core/
+    repos/apache-mynewt-core/
+    |-- CODING_STANDARDS.md
+    |-- Doxyfile
+    |-- LICENSE
+    |-- NOTICE
+    |-- README.md
+    |-- RELEASE_NOTES.md
+    |-- apps
+    |   |-- bleprph_oic
+    |   |-- blesplit
+    |   |-- bleuart
+    |   |-- blues-wireless
+    |   |-- bsncent
+    |   |-- bsnprph
+    |   |-- bus_test
+    |   |-- buzzer
+    |   |-- coremark
+    |   |-- crypto_test
+    |   |-- ffs2native
+    |   |-- flash_loader
+    |   |-- fs_test
+    |   |-- hash_test
+    |   |-- iptest
+    |   |-- lora_app_shell
+    |   |-- loraping
+    |   |-- lorashell
+    |   |-- lvgl_demo
+    |   |-- metrics
+    |   |-- nanopb_simple_spi
+    |   |-- ocf_sample
+    |   |-- osdp_sample
+    |   |-- pwm_test
+    |   |-- rust_blinky
+    |   |-- sensors_test
+    |   |-- slinky
+    |   |-- slinky_oic
+    |   |-- spitest
+    |   |-- splitty
+    |   |-- testbench
+    |   |-- timtest
+    |   `-- trng_test
+    |-- boot
+    |   |-- split
+    |   |-- split_app
+    |   |-- startup
+    |   `-- stub
+    |-- compiler
+    |   |-- arm-none-eabi-m0
+    |   |-- arm-none-eabi-m3
+    |   |-- arm-none-eabi-m33
+    |   |-- arm-none-eabi-m4
+    |   |-- arm-none-eabi-m7
+    |   |-- gdbmacros
+    |   |-- riscv-none-embed
+    |   |-- riscv64-unknown-elf-sifive
+    |   |-- sim
+    |   |-- sim-armv7
+    |   `-- xc32
+    |-- crypto
+    |   `-- mbedtls
+    |-- docs
+    |   |-- Makefile
+    |   |-- README.rst
+    |   |-- conf.py
+    |   |-- doxygen.xml
+    |   |-- index.rst
+    |   `-- os
+    |-- encoding
+    |   |-- base62
+    |   |-- base64
+    |   |-- cborattr
+    |   |-- json
+    |   |-- nanopb
+    |   `-- tinycbor
+    |-- fs
+    |   |-- disk
+    |   |-- fatfs
+    |   |-- fcb
+    |   |-- fcb2
+    |   |-- fs
+    |   |-- littlefs
+    |   `-- nffs
+    |-- hw
+    |   |-- battery
+    |   |-- bsp
+    |   |-- bus
+    |   |-- charge-control
+    |   |-- cmsis-core
+    |   |-- drivers
+    |   |-- hal
+    |   |-- mcu
+    |   |-- scripts
+    |   |-- sensor
+    |   |-- usb
+    |   `-- util
+    |-- kernel
+    |   |-- os
+    |   `-- sim
+    |-- libc
+    |   |-- baselibc
+    |   |-- nano
+    |   |-- pkg.yml
+    |   `-- syscfg.yml
+    |-- man-pages.conf
+    |-- mgmt
+    |   |-- image_header
+    |   |-- imgmgr
+    |   |-- mgmt
+    |   |-- newtmgr
+    |   |-- oicmgr
+    |   `-- smp
+    |-- net
+    |   |-- cellular
+    |   |-- ip
+    |   |-- lora
+    |   |-- mqtt
+    |   |-- oic
+    |   |-- osdp
+    |   `-- wifi
+    |-- repository.yml
+    |-- sys
+    |   |-- config
+    |   |-- console
+    |   |-- coredump
+    |   |-- defs
+    |   |-- fault
+    |   |-- flash_map
+    |   |-- id
+    |   |-- log
+    |   |-- metrics
+    |   |-- mfg
+    |   |-- reboot
+    |   |-- shell
+    |   |-- stats
+    |   |-- sys
+    |   |-- sysdown
+    |   |-- sysinit
+    |   `-- sysview
+    |-- targets
+    |   |-- coverity
+    |   `-- unittest
+    |-- test
+    |   |-- crash_test
+    |   |-- flash_test
+    |   |-- i2c_scan
+    |   |-- mtest
+    |   |-- runtest
+    |   |-- spiflash_stress_test
+    |   `-- testutil
+    |-- time
+    |   |-- datetime
+    |   |-- timepersist
+    |   `-- timesched
+    |-- util
+    |   |-- bit_set
+    |   |-- cbmem
+    |   |-- cmdarg
+    |   |-- coremark
+    |   |-- crc
+    |   |-- debounce
+    |   |-- easing
+    |   |-- mem
+    |   |-- parse
+    |   |-- parse_arg
+    |   |-- ring_buffer
+    |   |-- rwlock
+    |   |-- scfg
+    |   |-- stream
+    |   |-- streamer
+    |   `-- taskpool
+    `-- version.yml
 
-    131 directories, 14 files
+    154 directories, 16 files
 
 Testing the Project Packages
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -334,11 +357,6 @@ the ``apache-mynewt-core`` repo:
 
     $ newt test @apache-mynewt-core/sys/config
     Testing package @apache-mynewt-core/sys/config/selftest-fcb
-    Compiling repos/apache-mynewt-core/crypto/tinycrypt/src/aes_decrypt.c
-    Compiling repos/apache-mynewt-core/crypto/tinycrypt/src/aes_encrypt.c
-    Compiling repos/apache-mynewt-core/crypto/tinycrypt/src/cbc_mode.c
-    Compiling repos/apache-mynewt-core/crypto/tinycrypt/src/ccm_mode.c
-    Compiling repos/apache-mynewt-core/crypto/tinycrypt/src/cmac_mode.c
     ...
 
     Linking ~/dev/myproj/bin/targets/unittest/sys_config_selftest-fcb/app/sys/config/selftest-fcb/sys_config_selftest-fcb.elf
@@ -363,20 +381,10 @@ the ``apache-mynewt-core`` repo:
     Passed tests: [sys/config/selftest-fcb sys/config/selftest-nffs]
     All tests passed
 
-**Note:** If you installed the latest gcc using homebrew on your Mac,
-you are probably running gcc-6. Make sure you change the compiler.yml
-configuration to specify that you are using gcc-6 (See :doc:`native_install/native_tools`). You can also
-downgrade your installation to gcc-5 and use the default gcc compiler configuration for MyNewt:
+**Note:** If you installed gcc using homebrew on your Mac, make sure
+the compiler.yml configuration specifies the installed gcc version (see
+:doc:`native_install/native_tools`).
 
-.. code-block:: console
-
-    $ brew uninstall gcc-6
-    $ brew link gcc-5
-
-**Note:** If you are running the standard gcc for 64-bit machines, it
-does not support 32-bit. In that case you will see compilation errors.
-You need to install multilib gcc (e.g. gcc-multilib if you running on a
-64-bit Ubuntu).
 **Note:** Running ``newt test all`` within Docker Container can take
 a long time.
 

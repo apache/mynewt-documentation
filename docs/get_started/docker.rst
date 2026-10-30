@@ -8,11 +8,10 @@ your Mynewt based application in the simulator. Enabling USB2 with your
 docker installation will allow you to load your application on a
 supported device.
 
-Docker is the only supported option if you are working on a Windows
-machine. If you are using Mac OS X or Linux, you have the choice of
-installing a Docker container of tools and toolchains or installing them
-natively. This chapter describes how to set up the Docker image for all
-three platforms.
+On Mac OS X, Linux and Windows you have the choice of installing a
+Docker container of tools and toolchains or installing them natively
+(see :doc:`native_install/index`). This chapter describes how to set up
+the Docker image for all three platforms.
 
 .. contents::
   :local:

@@ -16,63 +16,62 @@ you how to install the following tools on Mac OS, Linux and Windows:
 Installing the ARM Cross Toolchain
 ----------------------------------
 
-ARM maintains a pre-built GNU toolchain with gcc and gdb targeted at
-Embedded ARM Processors, namely Cortex-R/Cortex-M processor families.
-Mynewt OS has been tested with version 4.9 of the toolchain and we
-recommend you install this version to get started. Mynewt OS will
-eventually work with multiple versions available, including the latest
-releases.
+Arm maintains a pre-built GNU toolchain (Arm GNU Toolchain) with gcc and
+gdb targeted at embedded Arm processors, including the Cortex-M processor
+families. Mynewt OS is built and tested in continuous integration with
+Arm GNU Toolchain version 15.2.Rel1. We recommend that you install a
+recent release of the Arm GNU Toolchain for the ``arm-none-eabi`` target.
+
+Pre-built packages for Mac OS, Linux and Windows are available from the
+`Arm GNU Toolchain downloads page
+<https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads>`__.
 
 Installing the ARM Toolchain For Mac OS X
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Add the **PX4/homebrew-px4** homebrew tap and install version 4.9 of the
-toolchain. After installing, check that the symbolic link that homebrew
-created points to the correct version of the debugger.
+Download the macOS package (``arm-none-eabi`` target) for your host
+architecture from the Arm GNU Toolchain downloads page and install it.
+Add the ``bin`` directory of the installed toolchain to your **PATH** and
+check that the toolchain is found:
 
 .. code-block:: console
 
-    $ brew tap PX4/homebrew-px4
-    $ brew update
-    $ brew install gcc-arm-none-eabi-49
     $ arm-none-eabi-gcc --version
-    arm-none-eabi-gcc (GNU Tools for ARM Embedded Processors) 4.9.3 20150529 (release) [ARM/embedded-4_9-branch revision 224288]
-    Copyright (C) 2014 Free Software Foundation, Inc.
-    This is free software; see the source for copying conditions.  There is NO
-    warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
-    $ ls -al /usr/local/bin/arm-none-eabi-gdb
-    lrwxr-xr-x  1 aditihilbert  admin  69 Sep 22 17:16 /usr/local/bin/arm-none-eabi-gdb -> /usr/local/Cellar/gcc-arm-none-eabi-49/20150609/bin/arm-none-eabi-gdb
-
-**Note:** If no version is specified, brew will install the latest
-version available.
+    $ arm-none-eabi-gdb --version
 
 Installing the ARM Toolchain For Linux
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-On a Debian-based Linux distribution, gcc 4.9.3 for ARM can be installed
-with apt-get as documented below. The steps are explained in depth at
-https://launchpad.net/~team-gcc-arm-embedded/+archive/ubuntu/ppa.
+Download the Linux tarball (``arm-none-eabi`` target) for your host
+architecture from the Arm GNU Toolchain downloads page, extract it, for
+example into **/opt**, and add its ``bin`` directory to your **PATH**.
+
+Alternatively, most Linux distributions provide a packaged toolchain. For
+example, on a Debian-based distribution:
 
 .. code-block:: console
 
-    $ sudo apt-get remove binutils-arm-none-eabi gcc-arm-none-eabi
-    $ sudo add-apt-repository ppa:team-gcc-arm-embedded/ppa
-    $ sudo apt-get update
-    $ sudo apt-get install gcc-arm-none-eabi
-    $ sudo apt-get install gdb-arm-none-eabi
+    $ sudo apt-get install gcc-arm-none-eabi gdb-multiarch
+
+**Note:** The Mynewt debug scripts use ``arm-none-eabi-gdb`` if it is
+available and fall back to ``gdb-multiarch`` otherwise.
+
+Check that the toolchain is found:
+
+.. code-block:: console
+
+    $ arm-none-eabi-gcc --version
 
 Installing the ARM Toolchain for Windows
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-#.  Download and run the `installer <https://developer.arm.com/-/media/Files/downloads/gnu-rm/10-2020q4/gcc-arm-none-eabi-10-2020-q4-major-win32.exec>`__
-    to install arm-none-eabi-gcc and arm-none-eabi-gdb. Select the default
-    destination folder: **C:\\Program Files (x86)\\GNU Arm Embedded Toolchain\\10 2020-q4-major**.
+#.  Download the Windows installer (``arm-none-eabi`` target) from the
+    Arm GNU Toolchain downloads page and run it to install
+    arm-none-eabi-gcc and arm-none-eabi-gdb.
 
     **Notes:**
 
     - Check the ``Add path to environment variable`` option before you click the ``Finish`` button for the installation.
-    - You may select a different folder but the installation
-      instructions use the default values.
 
 #.  Check that you are using the installed versions
     arm-none-eabi-gcc and arm-none-eabi-gdb. Open a MinGW terminal and run
@@ -84,9 +83,7 @@ Installing the ARM Toolchain for Windows
     .. code-block:: console
 
         $ which arm-none-eabi-gcc
-        /c/Program Files (x86)/GNU Arm Embedded Toolchain/10 2020-q4-major/bin/arm-none-eabi-gcc
         $ which arm-none-eabi-gdb
-        /c/Program Files (x86)/GNU Arm Embedded Toolchain/10 2020-q4-major/bin/arm-none-eabi-gdb
 
 Installing the Debuggers
 ------------------------
