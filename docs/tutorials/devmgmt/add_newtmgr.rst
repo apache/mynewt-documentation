@@ -70,14 +70,14 @@ Each package provides the following Newt Manager functionality:
 -  ``mgmt/mgmt``: Supports the newtmgr framework and the Newt Manager
    ``echo``, ``taskstat`` ``mpstat``, ``datetime``, and ``reset``
    commands.
--  ``mgmt/newtmgr/smp/transport/nmgr_shell``: Supports serial transport.
+-  ``mgmt/smp/transport/smp_shell``: Supports serial transport.
 -  ``mgmt/imgmgr``: Supports the ``newtmgr image`` command.
 -  ``sys/console/full``: Supports a text-based IO interface with completion.
 -  ``sys/log/full``: Supports the ``newtmgr log`` command.
 -  ``sys/stats/full``: Supports the ``newtmgr stat`` command.
 -  ``sys/config``: Supports the ``newtmgr config`` command.
 -  ``test/crash_test``: Supports the ``newtmgr crash`` command.
--  ``test/runtest``: Supports the ``newt run`` command.
+-  ``test/runtest``: Supports the ``newtmgr run`` command.
 
 Add the following configuration setting values to the ``syscfg.vals``
 parameter in the target or application ``syscfg.yml`` file:
@@ -86,18 +86,24 @@ parameter in the target or application ``syscfg.yml`` file:
 
 
    syscfg.vals:
-       LOG_NEWTMGR: 1
-       STATS_NEWTMGR: 1
-       CONFIG_NEWTMGR: 1
-       CRASH_TEST_NEWTMGR: 1
-       RUNTEST_NEWTMGR: 1
+       LOG_MGMT: 1
+       STATS_MGMT: 1
+       CONFIG_MGMT: 1
+       CRASH_TEST_MGMT: 1
+       RUNTEST_MGMT: 1
        SHELL_TASK: 1
-       SHELL_NEWTMGR: 1
+       SHELL_MGMT: 1
 
 The first five configuration settings enable support for the Newt
 Manager ``log``, ``stat``, ``config``, ``crash``, and ``run`` commands.
 The ``SHELL_TASK`` setting enables the shell for serial transport. The
-``SHELL_NEWTMGR`` setting enables newtmgr support in the shell.
+``SHELL_MGMT`` setting enables newtmgr support in the shell.
+
+.. note::
+
+   Older releases used ``*_NEWTMGR`` names for these settings (for example
+   ``LOG_NEWTMGR`` or ``CONFIG_NEWTMGR``). Use the ``*_MGMT`` names with
+   current Mynewt releases.
 
 Note that you may need to override additional configuration settings
 that are specific to each package to customize the package
@@ -114,7 +120,7 @@ You can specify a different event queue for the package to use. If you
 choose to use a dedicated event queue, you must create a task to process
 events from this event queue. The ``mgmt`` package executes and handles
 newtmgr request events in the context of this task. The ``mgmt`` package
-exports the ``mgmt_evq_set()`` function that allows you to specify an
+provides the ``mgmt_evq_set()`` function that allows you to specify an
 event queue.
 
 This example uses the Mynewt default event queue and you do not need to
@@ -126,11 +132,12 @@ queue and create a task to process the events. You will also need to
 modify your ``main.c`` to add the call to the ``mgmt_evq_set()``
 function as follows:
 
-Add the ``mgmt/mgmt.h`` header file:
+The ``mgmt_evq_set()`` function is not declared in a public header file,
+so add the following declaration:
 
 .. code-block:: c
 
-   #include <mgmt/mgmt.h>
+   extern void mgmt_evq_set(struct os_eventq *evq);
 
 Add the call to specify the event queue. In the ``main()`` function,
 scroll down to the ``while (1)`` loop and add the following statement
@@ -138,7 +145,7 @@ above the loop:
 
 .. code-block:: c
 
-   mgmt_evq_set(&my_eventq)
+   mgmt_evq_set(&my_eventq);
 
 where ``my_eventq`` is an event queue that you have initialized.
 
@@ -252,20 +259,20 @@ The newtmgr framework currently supports BLE and serial transport
 protocols. To configure the transport protocols that are supported,
 modify the ``pkg.yml`` and ``syscfg.yml`` files as follows:
 
--  Add the ``mgmt/newtmgr/transport/ble`` package to the ``pkg.deps``
+-  Add the ``mgmt/smp/transport/ble`` package to the ``pkg.deps``
    parameter to enable BLE transport.
--  Add the ``mgmt/newtmgr/transport/nmgr_shell`` package to the
+-  Add the ``mgmt/smp/transport/smp_shell`` package to the
    ``pkg.deps`` parameter, and add ``SHELL_TASK: 1`` and
-   ``SHELL_NEWTMGR`` to the ``syscfg.vals`` parameter to enable serial
+   ``SHELL_MGMT: 1`` to the ``syscfg.vals`` parameter to enable serial
    transport when your application also uses the
    :doc:`Shell <../../../os/modules/shell/shell>`.
--  Add the ``mgmt/newtmgr/transport/nmgr_uart`` package to the
+-  Add the ``mgmt/smp/transport/smp_uart`` package to the
    ``pkg.deps`` parameter to enable serial transport over a UART port.
-   You can use this package instead of the ``nmgr_shell`` package when
+   You can use this package instead of the ``smp_shell`` package when
    your application does not use the
    :doc:`Shell <../../../os/modules/shell/shell>` or you want to use a dedicated
    UART port to communicate with newtmgr. You can change the
-   ``NMGR_UART`` and ``NMGR_URART_SPEED`` sysconfig values to specify a
+   ``SMP_UART`` and ``SMP_UART_SPEED`` sysconfig values to specify a
    different port.
 
 Oicmgr Framework Options
@@ -274,8 +281,8 @@ Oicmgr Framework Options
 To use the oicmgr framework instead of the newtmgr framework, modify the
 ``pkg.yml`` and ``syscfg.yml`` files as follows:
 
--  Add the ``mgmt/oicmgr`` package (instead of the ``mgmt/newtmgr`` and
-   ``mgmt/newtmgr/transport`` packages as described previously) to the
+-  Add the ``mgmt/oicmgr`` package (instead of the ``mgmt/smp`` and
+   ``mgmt/smp/transport`` packages as described previously) to the
    ``pkg.deps`` parameter.
 -  Add ``OC_SERVER: 1`` to the ``syscfg.vals`` parameter.
 
@@ -287,7 +294,7 @@ follows:
 -  Add ``OC_TRANSPORT_IP: 1`` to enable IP transport.
 -  Add ``OC_TRANSPORT_GATT: 1`` to enable BLE transport.
 -  Add ``OC_TRANSPORT_SERIAL: 1``, ``SHELL_TASK: 1``,
-   ``SHELL_NEWTMGR:1`` to enable serial transport.
+   ``SHELL_MGMT: 1`` to enable serial transport.
 
 Customize the Newt Manager Commands that Your Application Supports
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -297,16 +304,16 @@ that your application uses to reduce your application code size. To
 configure the commands that are supported, set the configuration setting
 values in the ``syscfg.vals`` parameter as follows:
 
--  Add ``LOG_NEWTMGR: 1`` to enable support for the ``newtmgr log``
+-  Add ``LOG_MGMT: 1`` to enable support for the ``newtmgr log``
    command.
--  Add ``STATS_NEWTMGR: 1`` to enable support for the ``newtmgr stat``
+-  Add ``STATS_MGMT: 1`` to enable support for the ``newtmgr stat``
    command.
--  Add ``CONFIG_NEWTMGR: 1`` to enable support for the
+-  Add ``CONFIG_MGMT: 1`` to enable support for the
    ``newtmgr config`` command.
--  Add ``CRASH_TEST_NEWTMGR: 1`` to enable support for the
+-  Add ``CRASH_TEST_MGMT: 1`` to enable support for the
    ``newtmgr crash`` command.
--  Add ``RUNTEST_NEWTMGR: 1`` to enable support for the
-   ``newtmgr crash`` command.
+-  Add ``RUNTEST_MGMT: 1`` to enable support for the
+   ``newtmgr run`` command.
 
 Notes:
 

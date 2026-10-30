@@ -88,7 +88,7 @@ the output when mynewt slinky starts.
 
 .. code-block:: console
 
-        $ ~/dev/slinky/bin/targets/sim_slinky/app/apps/slinky/slinky.elf
+        $ ~/dev/slinky/bin/targets/sim_slinky/app/@apache-mynewt-core/apps/slinky/slinky.elf
         uart0 at /dev/ttys005
 
 In this example, the slinky app opened up a com port ``/dev/ttys005``

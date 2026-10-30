@@ -53,7 +53,7 @@ to create a bootloader target. We name the target ``nrf52_boot``.
 .. code-block:: console
 
     $ newt target create nrf52_boot
-    $ newt target set nrf52_boot bsp=@apache-mynewt-core/hw/bsp/nrf52dk
+    $ newt target set nrf52_boot bsp=@apache-mynewt-core/hw/bsp/nordic_pca10040
     $ newt target set nrf52_boot build_profile=optimized
     $ newt target set nrf52_boot app=@mcuboot/boot/mynewt
 
@@ -63,7 +63,7 @@ Slinky application. We name the target ``nrf52_slinky``.
 .. code-block:: console
 
     $ newt target create nrf52_slinky
-    $ newt target set nrf52_slinky bsp=@apache-mynewt-core/hw/bsp/nrf52dk
+    $ newt target set nrf52_slinky bsp=@apache-mynewt-core/hw/bsp/nordic_pca10040
     $ newt target set nrf52_slinky build_profile=debug
     $ newt target set nrf52_slinky app=@apache-mynewt-core/apps/slinky
 
