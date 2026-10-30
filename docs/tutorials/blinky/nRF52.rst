@@ -23,6 +23,11 @@ Prerequisites
 
 -  Install the `Segger JLINK Software and documentation
    pack <https://www.segger.com/jlink-software.html>`__.
+-  Install the Nordic nRF Command Line Tools (``nrfjprog``). The
+   ``nordic_pca10040`` BSP loads images with ``nrfjprog`` by default
+   (``MYNEWT_DOWNLOADER: nrfjprog``). If you prefer to load images with
+   J-Link only, add ``syscfg=MYNEWT_DOWNLOADER=jlink`` to your targets,
+   e.g. ``newt target amend nrf52_blinky syscfg=MYNEWT_DOWNLOADER=jlink``.
 
 This tutorial uses the Nordic nRF52-DK board.
 
@@ -197,7 +202,8 @@ You should see the LED1 on the board blink!
 Note: If the LED does not blink, try resetting your board.
 
 If you want to erase the flash and load the image again, you can run
-``JLinkExe`` to issue an ``erase`` command.
+``nrfjprog --eraseall``, or run ``JLinkExe`` to issue an ``erase``
+command.
 
 **Note:** On Windows: Run the ``jlink`` command with the same arguments
 from a Windows Command Prompt terminal.

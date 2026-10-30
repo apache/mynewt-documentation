@@ -34,9 +34,15 @@ With the line:
 
 .. code:: c
 
-    int g_led_pins[8] = {LED_BLINK_PIN_1, LED_BLINK_PIN_2, LED_BLINK_PIN_3, LED_BLINK_PIN_4, LED_BLINK_PIN_5, LED_BLINK_PIN_6, LED_BLINK_PIN_7, LED_BLINK_PIN_8};
+    int g_led_pins[8] = {
+        MCU_GPIO_PORTE(8), MCU_GPIO_PORTE(9), MCU_GPIO_PORTE(10), MCU_GPIO_PORTE(11),
+        MCU_GPIO_PORTE(12), MCU_GPIO_PORTE(13), MCU_GPIO_PORTE(14), MCU_GPIO_PORTE(15)
+    };
 
-So that you now have an array of all 8 LED Pins on the board.
+So that you now have an array of all 8 LED Pins on the board. The eight
+user LEDs (LD3-LD10) are connected to pins PE8-PE15; the BSP only defines
+``LED_BLINK_PIN`` (PE9) and ``LED_2`` (PE8), so the pins are listed using
+the ``MCU_GPIO_PORTE()`` macro, which is available through ``bsp/bsp.h``.
 
 Delete the line:
 
