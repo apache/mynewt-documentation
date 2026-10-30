@@ -220,7 +220,7 @@ for a couple of seconds and plug the USB cable back to the board.
 The LED light will start blinking again. Success!
 
 If you want to download the image to flash and open a gdb session, use
-``newt debug blinky``.
+``newt debug olimex_blinky``.
 
 **Note:** The output of the debug session below is for Mac OS and Linux
 platforms. On Windows, openocd and gdb are started in separate Windows
@@ -233,7 +233,7 @@ Type ``c`` to continue inside the gdb session.
 
 .. code-block:: console
 
-        $ newt debug blinky
+        $ newt debug olimex_blinky
         Debugging with ~/dev/myproj/hw/bsp/olimex_stm32-e407_...
         Debugging ~/dev/myproj/project/blinky/bin/blinky/blinky.elf
         GNU gdb (GNU Tools for ARM Embedded Processors) 7.8.0.20150604-cvs
@@ -257,8 +257,9 @@ following commands from within gdb. ``flash erase_sector 0 0 x`` tells
 it to erase sectors 0 through x. When you ask it to display (in hex
 notation) the contents of the sector starting at location 'lma,' you
 should see all f's. The memory location 0x8000000 is the start or origin
-of the flash memory contents and is specified in the
-olimex_stm32-e407_devboard.ld linker script. The flash memory
+of the flash memory contents and is specified in the flash map in
+the BSP's ``bsp.yml`` file (the linker script is generated from it).
+The flash memory
 locations is specific to the processor.
 
 .. code-block:: console

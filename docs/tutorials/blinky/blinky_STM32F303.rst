@@ -41,7 +41,7 @@ re-use that project.
     $ mkdir ~/dev
     $ cd ~/dev
     $ newt new myproj
-    Downloading project skeleton from apache/incubator-mynewt-blinky...
+    Downloading project skeleton from apache/mynewt-blinky...
     Installing skeleton in myproj...
     Project myproj successfully created.
 
@@ -52,21 +52,19 @@ re-use that project.
 Install dependencies
 ~~~~~~~~~~~~~~~~~~~~
 
-Now you can install this into the project using:
+Now you can install the project dependencies using:
 
 ::
 
-    $ newt install -v 
-    Downloading repository description for apache-mynewt-core... success!
+    $ newt upgrade
+    Downloading repository mynewt-core (commit: master) ...
     ...
-    apache-mynewt-core successfully installed version 0.7.9-none
+    apache-mynewt-core successfully upgraded to version 1.15.0
     ...
-    Downloading repository description for mynewt_stm32f3... success!
-    Downloading repository mynewt_stm32f3 
-    ...
-    Resolving deltas: 100% (65/65), done.
-    Checking connectivity... done.
-    mynewt_stm32f3 successfully installed version 0.0.0-none
+
+The STM32F3-Discovery BSP (``hw/bsp/stm32f3discovery``) is part of the
+``apache-mynewt-core`` repository, so no additional repositories are
+needed.
 
 Create targets
 ~~~~~~~~~~~~~~
@@ -155,6 +153,13 @@ board.
 
     $ newt -v load stmf3_boot
     $ newt -v load stmf3_blinky
+
+By default the images are loaded with OpenOCD (the BSP sets
+``MYNEWT_DOWNLOADER: openocd``). To use a different tool, override the
+``MYNEWT_DOWNLOADER`` setting in your targets, for example
+``newt target amend stmf3_blinky syscfg=MYNEWT_DOWNLOADER=stflash``.
+Supported values include ``openocd``, ``jlink``, ``stflash`` and
+``stm32_programmer_cli``.
 
 Watch the LED blink
 ~~~~~~~~~~~~~~~~~~~

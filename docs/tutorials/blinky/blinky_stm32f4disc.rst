@@ -10,7 +10,8 @@ Prerequisites
 -  Meet the prerequisites listed in :doc:`Project Blinky <blinky>`.
 -  Have a STM32F4-Discovery board.
 -  Have a USB type A to Mini-B cable.
--  Install a patched version of OpenOCD 0.10.0 described in :doc:`Install OpenOCD <../../get_started/native_install/cross_tools>`.
+-  Install OpenOCD (0.11 or later, which provides the ``interface/stlink.cfg``
+   script used by the BSP) as described in :doc:`Install OpenOCD <../../get_started/native_install/cross_tools>`.
 
 Create a Project
 ~~~~~~~~~~~~~~~~
@@ -174,22 +175,10 @@ Download `Zadig <http://zadig.akeo.ie>`__ and run it:
 -  Click Install Driver.
 -  Run the ``newt load stm32f4disc_boot`` command again.
 
-Note: If you are running Linux and get an ``open failed`` message, there
-are two common issues with this board. If you have a board produced
-before mid-2016, it is likely that you have an older version of the
-ST-LINK programmer. To correct this, open the
-``repos/apache-mynewt-core/hw/bsp/stm32f4discovery/f4discovery.cfg``
-file in a text editor, and change the line:
-
-.. code-block:: console
-
-    source [find interface/stlink-v2-1.cfg]
-
-to:
-
-.. code-block:: console
-
-    source [find interface/stlink-v2.cfg]
+Note: The BSP's ``f4discovery.cfg`` OpenOCD script uses the generic
+``interface/stlink.cfg`` interface, which works with all ST-LINK
+programmer versions, including the older ST-LINK/V2 found on boards
+produced before mid-2016.
 
 If you receive an error like
 ``libusb_open() failed with LIBUSB_ERROR_ACCESS``, it means that your
