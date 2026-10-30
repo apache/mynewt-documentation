@@ -15,9 +15,9 @@ tables. Each characteristic definition in an attribute table contains an
 that gets executed whenever a peer device attempts to read or write the
 characteristic.
 
-Earlier in this tutorial, we looked at how *bleprph* implements the GAP
-service. Let's take another look at how *bleprph* specifies the first
-few characteristics in this service.
+Earlier in this tutorial, we looked at how *bleprph* implements the
+security test service. Let's take another look at how *bleprph*
+specifies the first few characteristics in this service.
 
 .. code:: c
 
@@ -33,7 +33,7 @@ few characteristics in this service.
                 .flags              = BLE_GATT_CHR_F_READ | BLE_GATT_CHR_F_READ_ENC,
             }, {
                 /*** Characteristic: Static value. */
-                .uuid               = gatt_svr_chr_sec_test_static_uuid.u,
+                .uuid               = &gatt_svr_chr_sec_test_static_uuid.u,
                 .access_cb          = gatt_svr_chr_access_sec_test,
                 .flags              = BLE_GATT_CHR_F_READ |
                                       BLE_GATT_CHR_F_WRITE | BLE_GATT_CHR_F_WRITE_ENC,
@@ -41,10 +41,10 @@ few characteristics in this service.
         // [...]
 
 As you can see, *bleprph* uses the same *access_cb* function for all
-the GAP service characteristics, but the developer could have
+the security test service characteristics, but the developer could have
 implemented separate functions for each characteristic if they
-preferred. Here is the *access_cb* function that the GAP service
-characteristics use:
+preferred. Here is the *access_cb* function that the security test
+service characteristics use:
 
 .. code:: c
 
@@ -115,56 +115,34 @@ A characteristic access function always takes this same set of
 parameters and always returns an int. The parameters to this function
 type are documented below.
 
-+----------------+--------------+------------+
-| **Parameter**  | **Purpose**  | **Notes**  |
-+================+==============+============+
-| conn\_handle   | Indicates    | Use this   |
-|                | which        | value to   |
-|                | connection   | determine  |
-|                | the          | which peer |
-|                | characterist | is         |
-|                | ic           | accessing  |
-|                | access was   | the        |
-|                | sent over.   | characteri |
-|                |              | stic.      |
-+----------------+--------------+------------+
-| attr\_handle   | The          | Can be     |
-|                | low-level    | used to    |
-|                | ATT handle   | determine  |
-|                | of the       | which      |
-|                | characterist | characteri |
-|                | ic           | stic       |
-|                | value        | is being   |
-|                | attribute.   | accessed   |
-|                |              | if you     |
-|                |              | don't want |
-|                |              | to perform |
-|                |              | a UUID     |
-|                |              | lookup.    |
-+----------------+--------------+------------+
-| ctxt           | Contains the | For        |
-|                | characterist | characteri |
-|                | ic           | stic       |
-|                | value        | accesses,  |
-|                | pointer that | use the    |
-|                | the          | *ctxt->chr |
-|                | application  | \_access*  |
-|                | needs to     | member;    |
-|                | access.      | for        |
-|                |              | descriptor |
-|                |              | accesses,  |
-|                |              | use the    |
-|                |              | *ctxt->dsc |
-|                |              | \_access*  |
-|                |              | member.    |
-+----------------+--------------+------------+
+.. list-table::
+   :header-rows: 1
+
+   * - **Parameter**
+     - **Purpose**
+     - **Notes**
+   * - conn\_handle
+     - Indicates which connection the characteristic access was sent over.
+     - Use this value to determine which peer is accessing the
+       characteristic.
+   * - attr\_handle
+     - The low-level ATT handle of the characteristic value attribute.
+     - Can be used to determine which characteristic is being accessed if
+       you don't want to perform a UUID lookup.
+   * - ctxt
+     - Contains the information about the access operation.
+     - Inspect ``ctxt->op`` to determine the type of operation (read or
+       write of a characteristic or descriptor) and read or append the
+       attribute data via ``ctxt->om``. For characteristic accesses,
+       ``ctxt->chr`` points to the characteristic definition being
+       accessed; for descriptor accesses, use ``ctxt->dsc``.
 
 The return value of the access function tells the NimBLE stack how to
 respond to the peer performing the operation. A value of 0 indicates
 success. For failures, the function returns the specific ATT error code
 that the NimBLE stack should respond with. The ATT error codes are
 defined in
-`net/nimble/host/include/host/ble\_att.h <https://github.com/apache/incubator-mynewt-core/blob/master/net/nimble/host/include/host/ble_att.h>`__.
+`nimble/host/include/host/ble\_att.h <https://github.com/apache/mynewt-nimble/blob/master/nimble/host/include/host/ble_att.h>`__.
 
 Determine characteristic being accessed
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
