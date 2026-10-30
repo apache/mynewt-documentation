@@ -71,26 +71,13 @@ Run the following commands to create a new project:
 Fetch External Packages
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-Mynewt uses source code provided directly from the chip manufacturer for
-low level operations. Sometimes this code is licensed only for the
-specific manufacturer of the chipset and cannot live in the Apache
-Mynewt repository. That happens to be the case for the Arduino Zero
-board which uses Atmel SAMD21. Runtime's git hub repository hosts such
-external third-party packages and the Newt tool can fetch them.
+The Atmel SAMD21 MCU support and the Arduino Zero BSP are part of the
+Apache Mynewt core repository. The Arduino MKR1000 BSP and the
+``winc1500_wifi`` application used in this tutorial are not, and are
+hosted in Runtime's ``mynewt_arduino_zero`` github repository, which the
+Newt tool can fetch.
 
-To fetch the package with MCU support for Atmel SAMD21 for Arduino Zero
-from the Runtime git repository, you need to add the repository to the
-``project.yml`` file in your base project directory.
-
-Mynewt uses source code provided directly from the chip manufacturer for
-low level operations. Sometimes this code is licensed only for the
-specific manufacturer of the chipset and cannot live in the Apache
-Mynewt repository. That happens to be the case for the Arduino Zero
-board which uses Atmel SAMD21. Runtime's github repository hosts such
-external third-party packages and the Newt tool can fetch them.
-
-To fetch the package with MCU support for Atmel SAMD21 for Arduino Zero
-from the Runtime git repository, you need to add the repository to the
+To fetch these packages, you need to add the repository to the
 ``project.yml`` file in your base project directory (``arduinowifi``).
 
 Here is an example ``project.yml`` file with the Arduino Zero repository
@@ -174,7 +161,7 @@ application target ``mkr1000_wifi``.
     $ newt target set mkr1000_wifi app=@mynewt_arduino_zero/apps/winc1500_wifi
     $ newt target set mkr1000_wifi bsp=@mynewt_arduino_zero/hw/bsp/arduino_mkr1000
     $ newt target set mkr1000_wifi build_profile=debug
-    $ newt target set mkr1000_boot syscfg=BSP_ARDUINO_ZERO_PRO=1
+    $ newt target set mkr1000_wifi syscfg=BSP_ARDUINO_ZERO_PRO=1
 
 Build the Bootloader
 ~~~~~~~~~~~~~~~~~~~~

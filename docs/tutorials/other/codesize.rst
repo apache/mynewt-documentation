@@ -24,7 +24,7 @@ of your Mynewt image.
 
 You can use the ``newt target set`` command to set the syscfg settings
 in the ``syscfg.yml`` file for the target. See the :doc:`Newt Tool Command
-Guide <../../../../newt/command_list/newt_target>` for the command syntax.
+Guide <../../newt/command_list/newt_target>` for the command syntax.
 
 **Note:** The ``newt target set`` command deletes all the current syscfg
 settings in the target ``syscfg.yml`` file and only sets the syscfg
