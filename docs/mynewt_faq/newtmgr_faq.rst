@@ -94,3 +94,6 @@ receive a response. The older version of newtmgr would use smaller chunk size fo
 erase command. When newtmgr was changed in versions 1.2 and 1.3, the serial boot loader changed along with it. The latest 
 newtmgr is not compatible with an older version of the boot loader (which your board will probably ship with) without the 
 above workarounds.
+
+**Note:** Current versions of newtmgr no longer send the erase command by default (the ``-e``/``--noerase`` option
+defaults to true), so the ``-e`` option is only needed with older newtmgr versions.

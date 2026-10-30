@@ -34,7 +34,9 @@ Random Function / Device
 
 **Q**: Does Mynewt have a random function or random device?
 
-**A**: ``baselibc`` has ``rand()``, and ``crypto/tinycrypt`` has ``hmac-prng``.
+**A**: ``baselibc`` has ``rand()``, ``crypto/mbedtls`` provides deterministic random bit generators (CTR_DRBG and
+HMAC_DRBG), and ``hw/drivers/trng`` provides true random number generator drivers (including the ``trng_sw``
+software implementation).
 
 Setting ``serial`` and ``mfghash``
 ----------------------------------
@@ -71,4 +73,5 @@ Alternatives to ``cmsis_nvic.c``
 
 **Q**: What do I use instead of the full version of ``cmsis_nvic.c`` (i.e. for setting and getting IRQ priorities)?
 
-**A**: Those functions are in the ``core_cmx.h`` files in ``hw/cmsis-core``.
+**A**: Those functions are in the ``core_cmX.h`` files from the CMSIS_5 repository, which ``hw/cmsis-core`` pulls in
+as an external repository (``repos/arm-CMSIS_5/CMSIS/Core/Include``).
