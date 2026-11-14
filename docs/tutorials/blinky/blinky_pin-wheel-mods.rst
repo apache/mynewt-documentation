@@ -44,13 +44,14 @@ user LEDs (LD3-LD10) are connected to pins PE8-PE15; the BSP only defines
 ``LED_BLINK_PIN`` (PE9) and ``LED_2`` (PE8), so the pins are listed using
 the ``MCU_GPIO_PORTE()`` macro, which is available through ``bsp/bsp.h``.
 
-Delete the line:
+Delete the lines:
 
 .. code:: c
 
-    g_led_pin = LED_BLINK_PIN;
+    g_led_pin = MYNEWT_VAL(LED_BLINK_PIN);
+    hal_gpio_init_out(g_led_pin, 1);
 
-And in its place, add the following lines to initialize all the
+And in their place, add the following lines to initialize all the
 LED\_PINS correctly:
 
 .. code:: c
@@ -65,11 +66,11 @@ We'll use that 'p' later. Next you'll want to change the line:
 
 .. code:: c
 
-    os_time_delay(1000);
+    os_time_delay(OS_TICKS_PER_SEC);
 
 to a shorter time in order to make it a little more interesting. A full
-1 second delay doesn't look great, so try 100 for starters and then you
-can adjust it to your liking.
+1 second delay doesn't look great, so try ``OS_TICKS_PER_SEC / 10``
+(100 milliseconds) for starters and then you can adjust it to your liking.
 
 Finally, change the line:
 
@@ -92,9 +93,9 @@ one:
 
 .. code-block:: console
 
+    $ newt build stmf3_blinky
     $ newt create-image stmf3_blinky 1.2.3
-    App image successfully generated: ~/dev/myproj/bin/stmf3_blinky/apps/blinky/blinky.img
-    Build manifest:~/dev/myproj/bin/stmf3_blinky/apps/blinky/manifest.json
+    App image successfully generated: ~/dev/myproj/bin/targets/stmf3_blinky/app/apps/blinky/blinky.img
     $ newt -v load stmf3_boot
     $ newt -v load stmf3_blinky
 
