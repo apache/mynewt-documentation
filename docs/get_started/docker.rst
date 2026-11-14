@@ -13,6 +13,13 @@ Docker container of tools and toolchains or installing them natively
 (see :doc:`native_install/index`). This chapter describes how to set up
 the Docker image for all three platforms.
 
+.. warning::
+
+   The ``mynewt/newt`` Docker image has not been updated since newt
+   1.9.0 (2021) and is too old to build current Mynewt releases. Use the
+   :doc:`native installation <native_install/index>` instead. The
+   instructions below are kept for reference.
+
 .. contents::
   :local:
   :depth: 2
@@ -82,7 +89,7 @@ example below.
     myproj  newt
     user@~/dockertest$ cd myproj
     user@~/dockertest/myproj$ ../newt version
-    Apache Newt version: 1.1.0
+    Apache Newt version: 1.9.0
 
 Enable USB2 Support for Mac or Windows
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

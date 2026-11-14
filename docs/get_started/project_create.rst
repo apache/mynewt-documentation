@@ -65,8 +65,7 @@ your home directory.
     $ cd ~/dev
     $ newt new myproj
     Downloading project skeleton from apache/mynewt-blinky...
-    Downloading repository mynewt-blinky (commit: master) ...
-    Installing skeleton in myproj...
+    Installing skeleton in myproj (commit: master)
     Project myproj successfully created.
 
 The newt tool creates a project base directory name **myproj**. All newt
@@ -84,23 +83,23 @@ install on Mac OS, ``sudo apt-get install tree`` to install on Linux,
     $ cd myproj
     $ tree
     .
-    ├── DISCLAIMER
-    ├── LICENSE
-    ├── NOTICE
-    ├── README.md
-    ├── apps
-    │   └── blinky
-    │       ├── pkg.yml
-    │       └── src
-    │           └── main.c
-    ├── project.yml
-    └── targets
-        ├── my_blinky_sim
-        │   ├── pkg.yml
-        │   └── target.yml
-        └── unittest
-            ├── pkg.yml
-            └── target.yml
+    |-- LICENSE
+    |-- NOTICE
+    |-- README.md
+    |-- apps
+    |   `-- blinky
+    |       |-- pkg.yml
+    |       |-- src
+    |       |   `-- main.c
+    |       `-- syscfg.yml
+    |-- project.yml
+    `-- targets
+        |-- my_blinky_sim
+        |   |-- pkg.yml
+        |   `-- target.yml
+        `-- unittest
+            |-- pkg.yml
+            `-- target.yml
 
     6 directories, 11 files
 
@@ -128,21 +127,30 @@ Fetching the Mynewt Source Repository and Dependencies
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 By default, Mynewt projects rely on a single repository:
-**apache-mynewt-core** and uses the source in the master branch. If you
-need to use a different branch, you need to change the ``vers`` value in
-the project.yml file:
+**apache-mynewt-core**. The ``vers`` value in the project.yml file selects
+which version of the repository is used. A project skeleton downloaded for
+a release points at that release, for example:
 
 .. code-block:: yaml
     :emphasize-lines: 3
 
     repository.apache-mynewt-core:
         type: github
-        vers: 1-latest
+        vers: 1.15.0
         user: apache
         repo: mynewt-core
 
-Changing vers to 0-dev will put you on the latest master branch. **This
-branch may not be stable and you may encounter bugs or other problems.**
+Set ``vers`` to ``1-latest`` to always use the latest 1.x release.
+Setting it to ``0.0.0`` (or its alias ``0-dev``) will put you on the latest
+master branch. **This branch may not be stable and you may encounter bugs
+or other problems.**
+
+The other repositories that apache-mynewt-core depends on (such as
+apache-mynewt-nimble, mcuboot and vendor SDKs) are downloaded
+automatically. The ``project.repositories.allowed`` and
+``project.repositories.ignored`` lists in project.yml can be used to limit
+which of these dependencies are downloaded, e.g. to skip SDKs for MCUs you
+do not use.
 
 Run the ``newt upgrade`` command, from your project base directory
 (myproj), to fetch the source repository and dependencies.
@@ -359,8 +367,10 @@ the ``apache-mynewt-core`` repo:
     Testing package @apache-mynewt-core/sys/config/selftest-fcb
     ...
 
-    Linking ~/dev/myproj/bin/targets/unittest/sys_config_selftest-fcb/app/sys/config/selftest-fcb/sys_config_selftest-fcb.elf
-    Executing test: ~/dev/myproj/bin/targets/unittest/sys_config_selftest-fcb/app/sys/config/selftest-fcb/sys_config_selftest-fcb.elf
+    Linking ~/dev/myproj/bin/targets/unittest/sys_config_selftest-fcb/app/@apache-mynewt-core/sys/config/selftest-fcb/@apache-mynewt-core_sys_config_selftest-fcb.elf
+    Executing test: ~/dev/myproj/bin/targets/unittest/sys_config_selftest-fcb/app/@apache-mynewt-core/sys/config/selftest-fcb/@apache-mynewt-core_sys_config_selftest-fcb.elf
+    Testing package @apache-mynewt-core/sys/config/selftest-fcb2
+    ...
     Testing package @apache-mynewt-core/sys/config/selftest-nffs
     Compiling repos/apache-mynewt-core/encoding/base64/src/hex.c
     Compiling repos/apache-mynewt-core/fs/fs/src/fs_cli.c
@@ -376,9 +386,9 @@ the ``apache-mynewt-core`` repo:
 
     ...
 
-    Linking ~/dev/myproj/bin/targets/unittest/sys_config_selftest-nffs/app/sys/config/selftest-nffs/sys_config_selftest-nffs.elf
-    Executing test: ~/dev/myproj/bin/targets/unittest/sys_config_selftest-nffs/app/sys/config/selftest-nffs/sys_config_selftest-nffs.elf
-    Passed tests: [sys/config/selftest-fcb sys/config/selftest-nffs]
+    Linking ~/dev/myproj/bin/targets/unittest/sys_config_selftest-nffs/app/@apache-mynewt-core/sys/config/selftest-nffs/@apache-mynewt-core_sys_config_selftest-nffs.elf
+    Executing test: ~/dev/myproj/bin/targets/unittest/sys_config_selftest-nffs/app/@apache-mynewt-core/sys/config/selftest-nffs/@apache-mynewt-core_sys_config_selftest-nffs.elf
+    Passed tests: [sys/config/selftest-fcb sys/config/selftest-fcb2 sys/config/selftest-nffs]
     All tests passed
 
 **Note:** If you installed gcc using homebrew on your Mac, make sure
@@ -389,16 +399,17 @@ the compiler.yml configuration specifies the installed gcc version (see
 a long time.
 
 To test all the packages in a project, specify ``all`` instead of the
-package name.
+package name. The set of tested packages depends on the versions of the
+repositories in your project; the output below is from the master branch.
 
 .. code-block:: console
 
     $ newt test all
     Testing package @apache-mynewt-core/crypto/mbedtls/selftest
-    Compiling repos/apache-mynewt-core/crypto/mbedtls/src/aesni.c
-    Compiling repos/apache-mynewt-core/crypto/mbedtls/src/aria.c
-    Compiling repos/apache-mynewt-core/crypto/mbedtls/src/arc4.c
-    Compiling repos/apache-mynewt-core/crypto/mbedtls/src/aes.c
+    Compiling repos/mbedtls/library/aes.c
+    Compiling repos/mbedtls/library/aesce.c
+    Compiling repos/mbedtls/library/aesni.c
+    Compiling repos/mbedtls/library/aria.c
 
     ...
 
@@ -407,9 +418,9 @@ package name.
 
     ...lots of compiling and testing...
 
-    Linking ~/dev/myproj/bin/targets/unittest/boot_boot_serial_test/app/@mcuboot/boot/boot_serial/test/@mcuboot_boot_boot_serial_test.elf
-    Executing test: ~/dev/myproj/bin/targets/unittest/boot_boot_serial_test/app/@mcuboot/boot/boot_serial/test/@mcuboot_boot_boot_serial_test.elf
-    Passed tests: [crypto/mbedtls/selftest encoding/base64/selftest encoding/cborattr/selftest encoding/json/selftest fs/fcb/selftest fs/fcb2/selftest fs/nffs/selftest hw/drivers/flash/enc_flash/selftest hw/drivers/trng/trng_sw/selftest hw/sensor/selftest kernel/os/selftest net/ip/mn_socket/selftest net/oic/selftest sys/config/selftest-fcb sys/config/selftest-nffs sys/flash_map/selftest sys/log/full/selftest/align1 sys/log/full/selftest/align2 sys/log/full/selftest/align4 sys/log/full/selftest/align8 sys/log/full/selftest/fcb_bookmarks sys/log/modlog/selftest util/cbmem/selftest util/debounce/selftest util/rwlock/selftest cborattr/test nimble/controller/test nimble/host/test boot/boot_serial/test]
+    Linking ~/dev/myproj/bin/targets/unittest/nimble_host_test/app/@apache-mynewt-nimble/nimble/host/test/@apache-mynewt-nimble_nimble_host_test.elf
+    Executing test: ~/dev/myproj/bin/targets/unittest/nimble_host_test/app/@apache-mynewt-nimble/nimble/host/test/@apache-mynewt-nimble_nimble_host_test.elf
+    Passed tests: [crypto/mbedtls/selftest encoding/base62/selftest encoding/base64/selftest encoding/cborattr/test encoding/json/selftest encoding/tinycbor/test fs/fcb/selftest fs/fcb2/selftest fs/fs/selftest fs/nffs/selftest hw/drivers/flash/enc_flash/selftest hw/drivers/trng/trng_sw/selftest hw/sensor/selftest kernel/os/selftest libc/baselibc/selftest mgmt/mcumgr/mgmt/selftest net/ip/mn_socket/selftest net/mqtt/coremqtt/selftest net/oic/selftest sys/config/selftest-fcb sys/config/selftest-fcb2 sys/config/selftest-nffs sys/flash_map/selftest sys/log/full/selftest/align1 sys/log/full/selftest/align1_imghash sys/log/full/selftest/align2 sys/log/full/selftest/align4 sys/log/full/selftest/align8 sys/log/full/selftest/fcb2_align1 sys/log/full/selftest/fcb2_bookmarks sys/log/full/selftest/fcb2_watermarks sys/log/full/selftest/fcb_bookmarks sys/log/full/selftest/fcb_bookmarks_mixed sys/log/full/selftest/perlogidx sys/log/modlog/selftest sys/shell/selftest util/cbmem/selftest util/debounce/selftest util/rwlock/selftest nimble/controller/test nimble/host/audio/test nimble/host/test]
     All tests passed
 
 Building and Running the Simulated Blinky Application
@@ -429,18 +440,18 @@ To build the simulated blinky application, run ``newt build my_blinky_sim``:
 
     $ newt build my_blinky_sim
     Building target targets/my_blinky_sim
-    Compiling repos/apache-mynewt-core/hw/hal/src/hal_common.c
-    Compiling repos/apache-mynewt-core/hw/drivers/uart/src/uart.c
-    Compiling repos/apache-mynewt-core/hw/hal/src/hal_flash.c
-    Compiling repos/apache-mynewt-core/hw/bsp/native/src/hal_bsp.c
-    Compiling repos/apache-mynewt-core/hw/drivers/uart/uart_hal/src/uart_hal.c
     Compiling apps/blinky/src/main.c
+    Compiling repos/apache-mynewt-core/hw/bsp/native/src/hal_bsp.c
+    Compiling repos/apache-mynewt-core/hw/drivers/uart/src/uart.c
+    Compiling repos/apache-mynewt-core/hw/drivers/uart/uart_hal/src/uart_hal.c
+    Compiling repos/apache-mynewt-core/hw/hal/src/hal_common.c
+    Compiling repos/apache-mynewt-core/hw/hal/src/hal_flash.c
 
     ...
 
-    Archiving sys_mfg.a
-    Archiving sys_sysinit.a
-    Archiving util_mem.a
+    Archiving @apache-mynewt-core_sys_sysinit.a
+    Archiving @apache-mynewt-core_util_mem.a
+    Archiving @apache-mynewt-core_util_rwlock.a
     Linking ~/dev/myproj/bin/targets/my_blinky_sim/app/apps/blinky/blinky.elf
     Target successfully built: targets/my_blinky_sim
 
@@ -455,7 +466,8 @@ If you natively install the toolchain execute the binary directly:
 .. code-block:: console
 
     $ ./bin/targets/my_blinky_sim/app/apps/blinky/blinky.elf
-    hal_gpio set pin  1 to 0
+    uart0 at /dev/pts/5
+    hal_gpio set pin  1 to 1hal_gpio set pin  1 to 0hal_gpio set pin  1 to 1
 
 If you are using newt docker, use ``newt run`` to run the simulated binary.
 Remember to use the ``newt`` wrapper script when doing that.
