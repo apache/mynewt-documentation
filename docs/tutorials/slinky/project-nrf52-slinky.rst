@@ -16,6 +16,10 @@ Prerequisites
 -  Have a Nordic nRF52-DK board.
 -  Install the `Segger JLINK Software and documentation
    pack <https://www.segger.com/jlink-software.html>`__.
+-  Install the Nordic nRF Command Line Tools (``nrfjprog``). The
+   ``nordic_pca10040`` BSP loads images with ``nrfjprog`` by default
+   (``MYNEWT_DOWNLOADER: nrfjprog``). If you prefer to load images with
+   J-Link only, add ``syscfg=MYNEWT_DOWNLOADER=jlink`` to your targets.
 
 Create a New Project
 ~~~~~~~~~~~~~~~~~~~~
@@ -23,7 +27,7 @@ Create a New Project
 Create a new project if you do not have an existing one. You can skip
 this step and proceed to `create the targets`_ if you
 already have a project created or completed the :doc:`Sim
-Slinky <project-slinky>` tutorial.
+Slinky <project-sim-slinky>` tutorial.
 
 Run the following commands to create a new project. We name the project
 ``slinky``.
@@ -37,9 +41,10 @@ Run the following commands to create a new project. We name the project
     Project slinky successfully created
     $ cd slinky
     $ newt upgrade
-    Downloading repository mynewt-core (commit: master) ...
-    ...
-    mcuboot successfully upgraded to version 1.3.1
+    Upgrading apache-mynewt-core to version 1.15.0
+    Upgrading apache-mynewt-mcumgr to version 0.7.0
+    Upgrading apache-mynewt-nimble to version 1.10.0
+    Upgrading mcuboot to version 2.1.0
 
 Create the Targets
 ~~~~~~~~~~~~~~~~~~~
@@ -79,12 +84,10 @@ Run the ``newt build nrf52_boot`` command to build the bootloader:
     Compiling repos/mcuboot/boot/bootutil/src/caps.c
     Compiling repos/mcuboot/boot/bootutil/src/encrypted.c
     Compiling repos/mcuboot/boot/bootutil/src/bootutil_misc.c
-    Compiling repos/apache-mynewt-core/apps/slinky/src/main.c
-    Compiling repos/mcuboot/boot/bootutil/src/image_ec.c
-    Compiling repos/mcuboot/boot/bootutil/src/image_ec256.c
-    Compiling repos/mcuboot/boot/bootutil/src/image_ed25519.c
+    Compiling repos/mcuboot/boot/mynewt/src/main.c
+    Compiling repos/mcuboot/boot/bootutil/src/image_ecdsa.c
     Compiling repos/mcuboot/boot/bootutil/src/image_rsa.c
-    Compiling repos/apache-mynewt-core/boot/split/src/split_config.c
+    Compiling repos/mcuboot/boot/bootutil/src/loader.c
         ...
     Archiving @apache-mynewt-core_util_rwlock.a
     Archiving @apache-mynewt-core_util_streamer.a
@@ -96,14 +99,13 @@ application:
 
 .. code-block:: console
 
-    $newt build nrf52_slinky
+    $ newt build nrf52_slinky
     Building target targets/nrf52_slinky
     Compiling repos/mcuboot/boot/bootutil/src/caps.c
     Compiling repos/mcuboot/boot/bootutil/src/encrypted.c
     Compiling repos/mcuboot/boot/bootutil/src/bootutil_misc.c
     Compiling repos/apache-mynewt-core/apps/slinky/src/main.c
-    Compiling repos/mcuboot/boot/bootutil/src/image_ec.c
-    Compiling repos/mcuboot/boot/bootutil/src/image_ec256.c
+    Compiling repos/mcuboot/boot/bootutil/src/image_ecdsa.c
     Compiling repos/mcuboot/boot/bootutil/src/image_ed25519.c
     Compiling repos/mcuboot/boot/bootutil/src/image_rsa.c
     Compiling repos/apache-mynewt-core/boot/split/src/split_config.c
@@ -166,8 +168,8 @@ Locate the port, in the /dev directory on your computer, that the serial
 connection uses. The format of the port name is platform dependent:
 
 -  Mac OS uses the format ``tty.usbserial-<some identifier>``.
--  Linux uses the format ``TTYUSB<N>``, where ``N`` is a number. For
-   example, TTYUSB2.
+-  Linux uses the format ``ttyUSB<N>`` or ``ttyACM<N>``, where ``N`` is
+   a number. For example, ``ttyACM0``.
 -  MinGW on Windows uses the format ``ttyS<N>``, where ``N`` is a
    number. You must map the port name to a Windows COM port:
    ``/dev/ttyS<N>`` maps to ``COM<N+1>``. For example, ``/dev/ttyS2``
@@ -202,7 +204,7 @@ profile for the serial port. We name the connection profile
     Connection profile nrf52serial successfully added
     $
 
-You can run the ``newt conn show`` command to see all the newtmgr
+You can run the ``newtmgr conn show`` command to see all the newtmgr
 connection profiles:
 
 .. code-block:: console

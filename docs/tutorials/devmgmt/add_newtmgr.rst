@@ -56,28 +56,37 @@ or application ``pkg.yml`` file:
 
    pkg.deps:
        - "@apache-mynewt-core/mgmt/mgmt"
+       - "@apache-mynewt-core/mgmt/smp/smp_os"
        - "@apache-mynewt-core/mgmt/smp/transport/smp_shell"
        - "@apache-mynewt-core/mgmt/imgmgr"
-       - "@apache-mynewt-core/sys/console/full"
-       - "@apache-mynewt-core/sys/log/full"
-       - "@apache-mynewt-core/sys/stats/full"
+       - "@apache-mynewt-core/sys/console"
+       - "@apache-mynewt-core/sys/log"
+       - "@apache-mynewt-core/sys/stats"
        - "@apache-mynewt-core/sys/config"
        - "@apache-mynewt-core/test/crash_test"
        - "@apache-mynewt-core/test/runtest"
 
 Each package provides the following Newt Manager functionality:
 
--  ``mgmt/mgmt``: Supports the newtmgr framework and the Newt Manager
-   ``echo``, ``taskstat`` ``mpstat``, ``datetime``, and ``reset``
-   commands.
--  ``mgmt/smp/transport/smp_shell``: Supports serial transport.
+-  ``mgmt/mgmt``: Supports the newtmgr framework.
+-  ``mgmt/smp/transport/smp_shell``: Supports serial transport. It pulls
+   in the ``mgmt/smp`` package, which provides the Newt Manager ``echo``,
+   ``taskstat``, ``datetime``, and ``reset`` commands.
+-  ``mgmt/smp/smp_os``: Supports the ``newtmgr mpstat`` command.
 -  ``mgmt/imgmgr``: Supports the ``newtmgr image`` command.
--  ``sys/console/full``: Supports a text-based IO interface with completion.
--  ``sys/log/full``: Supports the ``newtmgr log`` command.
--  ``sys/stats/full``: Supports the ``newtmgr stat`` command.
+-  ``sys/console``: Supports a text-based IO interface. Set
+   ``CONSOLE_IMPLEMENTATION: full`` to use the full console with
+   completion.
+-  ``sys/log``: Supports the ``newtmgr log`` command (with
+   ``LOG_IMPLEMENTATION: full``).
+-  ``sys/stats``: Supports the ``newtmgr stat`` command (with
+   ``STATS_IMPLEMENTATION: full``).
 -  ``sys/config``: Supports the ``newtmgr config`` command.
 -  ``test/crash_test``: Supports the ``newtmgr crash`` command.
 -  ``test/runtest``: Supports the ``newtmgr run`` command.
+
+The ``btshell`` app already lists the ``sys/console``, ``sys/log`` and
+``sys/stats`` packages, so you only need to add the other packages.
 
 Add the following configuration setting values to the ``syscfg.vals``
 parameter in the target or application ``syscfg.yml`` file:
@@ -86,6 +95,9 @@ parameter in the target or application ``syscfg.yml`` file:
 
 
    syscfg.vals:
+       CONSOLE_IMPLEMENTATION: full
+       LOG_IMPLEMENTATION: full
+       STATS_IMPLEMENTATION: full
        LOG_MGMT: 1
        STATS_MGMT: 1
        CONFIG_MGMT: 1
@@ -94,10 +106,19 @@ parameter in the target or application ``syscfg.yml`` file:
        SHELL_TASK: 1
        SHELL_MGMT: 1
 
-The first five configuration settings enable support for the Newt
-Manager ``log``, ``stat``, ``config``, ``crash``, and ``run`` commands.
-The ``SHELL_TASK`` setting enables the shell for serial transport. The
-``SHELL_MGMT`` setting enables newtmgr support in the shell.
+The ``*_IMPLEMENTATION`` settings select the full console, log and
+statistics implementations. The next five configuration settings enable
+support for the Newt Manager ``log``, ``stat``, ``config``, ``crash``,
+and ``run`` commands. The ``SHELL_TASK`` setting enables the shell for
+serial transport. The ``SHELL_MGMT`` setting enables newtmgr support in
+the shell.
+
+**Note:** The ``btshell`` app's ``syscfg.yml`` already sets
+``SHELL_MGMT: 0`` (and the ``*_IMPLEMENTATION`` and ``SHELL_TASK``
+values). Change that line to ``SHELL_MGMT: 1`` instead of adding a
+second ``SHELL_MGMT`` entry; if a setting appears twice in
+``syscfg.vals``, the last value wins and the build fails with
+``implicit declaration of function 'shell_nlip_output'``.
 
 .. note::
 
@@ -139,7 +160,7 @@ so add the following declaration:
 
    extern void mgmt_evq_set(struct os_eventq *evq);
 
-Add the call to specify the event queue. In the ``main()`` function,
+Add the call to specify the event queue. In the ``mynewt_main()`` function,
 scroll down to the ``while (1)`` loop and add the following statement
 above the loop:
 
@@ -158,13 +179,13 @@ Build the two targets as follows:
 
    $ newt build nrf52_boot
    <snip>
-   App successfully built: ./bin/nrf52_boot/boot/mynewt/mynewt.elf
+   Linking ~/dev/myproj/bin/targets/nrf52_boot/app/@mcuboot/boot/mynewt/mynewt.elf
+   Target successfully built: targets/nrf52_boot
    $ newt build myble
-   Compiling hci_common.c
-   Compiling util.c
-   Archiving nimble.a
-   Compiling os.c
+   Building target targets/myble
    <snip>
+   Linking ~/dev/myproj/bin/targets/myble/app/@apache-mynewt-nimble/apps/btshell/btshell.elf
+   Target successfully built: targets/myble
 
 Create the Application Image
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -175,8 +196,7 @@ version number you choose.
 .. code-block:: console
 
    $ newt create-image myble 1.0.0
-   App image successfully generated: ./bin/makerbeacon/apps/btshell/btshell.img
-   Build manifest: ./bin/makerbeacon/apps/btshell/manifest.json
+   App image successfully generated: ~/dev/myproj/bin/targets/myble/app/@apache-mynewt-nimble/apps/btshell/btshell.img
 
 Load the Image
 ~~~~~~~~~~~~~~
@@ -219,6 +239,7 @@ command to see the BLE stats.
 
 .. code-block:: console
 
+   $ newtmgr -c myconn stat ble_att
    stat group: ble_att
             0 error_rsp_rx
             0 error_rsp_tx
@@ -319,8 +340,10 @@ Notes:
 
 -  When you enable Newt Manager support, using either the newtmgr or
    oicmgr framework, your application automatically supports the Newt
-   Manager ``echo``, ``taskstat``, ``mpstat``, ``datetime``, and
-   ``reset`` commands. These commands cannot be configured individually.
+   Manager ``echo``, ``taskstat``, ``datetime``, and ``reset`` commands
+   (see the ``OS_MGMT_*`` settings of the
+   ``mgmt/mcumgr/cmd/os_mgmt`` package to disable some of them). The
+   ``mpstat`` command requires the ``mgmt/smp/smp_os`` package.
 -  The ``mgmt/imgmgr`` package does not provide a configuration setting
    to enable or disable support for the ``newtmgr image`` command. Do
    not specify the package in the ``pkg.deps`` parameter if your device
