@@ -172,12 +172,17 @@ Read access
             return rc == 0 ? 0 : BLE_ATT_ERR_INSUFFICIENT_RES;
 
 
-This code excerpt handles read accesses to the device characteristic.
-*ctxt->om* is chained memory buffer that for reads is being populated
-with characteristic data. Returned value is either 0 for success or
-*BLE_ATT_ERR_INSUFFICIENT_RES* if failed. The check makes sure the
-NimBLE stack is doing its job; this characteristic was registered as
-read-only, so the stack should have prevented write accesses.
+This code excerpt handles read accesses to the static value
+characteristic. *ctxt->om* is a chained memory buffer that, for reads,
+the access callback populates with the characteristic data. The returned
+value is either 0 for success or *BLE_ATT_ERR_INSUFFICIENT_RES* if the
+data could not be appended.
+
+The random number characteristic is handled in the same way. It was
+registered as read-only, so its handler only contains an
+``assert(ctxt->op == BLE_GATT_ACCESS_OP_READ_CHR)``; this check makes
+sure the NimBLE stack is doing its job, as the stack should have
+prevented write accesses.
 
 Write access
 ^^^^^^^^^^^^
@@ -211,14 +216,15 @@ Write access
                                 &gatt_svr_sec_test_static_val, NULL);
         return rc;
 
-This code excerpt handles writes to the Static value
-characteristic. This characteristic was registered as read-write, so the
-*return rc* here is just a safety precaution to ensure the NimBLE stack
-is doing its job.
-
-Data is written to the *ctxt->om* buffer from *gatt_svr_sec_test_static_val*
-by ``ble_hs_mbuf_to_flat()`` function. If length of written data greater or 
-smaller than length of *gatt_svr_sec_test_static_val*, function return error.
+This code excerpt handles writes to the static value characteristic.
+For writes, *ctxt->om* contains the data sent by the peer. The
+``gatt_svr_chr_write()`` helper copies it out of the *ctxt->om* buffer
+into *gatt_svr_sec_test_static_val* using the ``ble_hs_mbuf_to_flat()``
+function. If the length of the written data is greater or smaller than
+the length of *gatt_svr_sec_test_static_val*, the helper returns
+*BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN*, and the NimBLE stack sends this
+ATT error back to the peer. The access callback simply returns the
+helper's result.
 
 Many characteristics have strict length requirements for write
 operations.
