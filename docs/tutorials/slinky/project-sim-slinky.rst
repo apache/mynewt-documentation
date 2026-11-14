@@ -33,10 +33,10 @@ We will name the project ``slinky``.
     Project slinky successfully created.
     $ cd slinky
     $ newt upgrade
-    Downloading repository mynewt-core (commit: master) ...
-    ...
-    apache-mynewt-core successfully upgraded to version 1.7.0
-    mcuboot successfully upgraded to version 1.3.1
+    Upgrading apache-mynewt-core to version 1.15.0
+    Upgrading apache-mynewt-mcumgr to version 0.7.0
+    Upgrading apache-mynewt-nimble to version 1.10.0
+    Upgrading mcuboot to version 2.1.0
 
 Setting up your target build
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -65,8 +65,7 @@ file is created.
         Compiling repos/mcuboot/boot/bootutil/src/encrypted.c
         Compiling repos/mcuboot/boot/bootutil/src/bootutil_misc.c
         Compiling repos/apache-mynewt-core/apps/slinky/src/main.c
-        Compiling repos/mcuboot/boot/bootutil/src/image_ec.c
-        Compiling repos/mcuboot/boot/bootutil/src/image_ec256.c
+        Compiling repos/mcuboot/boot/bootutil/src/image_ecdsa.c
         Compiling repos/mcuboot/boot/bootutil/src/image_ed25519.c
         Compiling repos/mcuboot/boot/bootutil/src/image_rsa.c
         Compiling repos/apache-mynewt-core/boot/split/src/split_config.c
@@ -117,14 +116,19 @@ Executing newtmgr commands with the target
 
 You can now use connection profile ``sim1`` to talk to the running
 sim\_slinky. As an example, we will query the running mynewt OS for the
-usage of its memory pools.
+tasks it is running.
 
 .. code-block:: console
 
-        $ newtmgr -c sim1 mpstat
-        Return Code = 0
-                                name blksz  cnt free  min
-                              msys_1   292   12   10   10
+        $ newtmgr -c sim1 taskstat
+              task    pri tid  runtime      csw    stksz   stkuse last_checkin next_checkin
+              idle    255   0      211      207    16384      954        0        0
+              main    127   1        0       10    16384     1292        0        0
+          native_timer      0   2        0        0    16384      982        0        0
+            socket      2   4        0       11     4096     1014        0        0
+             task1      8   5        0        3     3072     1002        0        0
+             task2      9   6        0        3     1024      974        0        0
+          uartpoll      1   3        0      208    16384      982        0        0
 
 As a test command, you can send an arbitrary string to the target and it
 will echo that string back in a response to newtmgr.
@@ -134,5 +138,6 @@ will echo that string back in a response to newtmgr.
         $ newtmgr -c sim1 echo "Hello Mynewt"
         Hello Mynewt
 
-In addition to these, you can also examine running tasks, statistics,
+In addition to these, you can also examine memory pools (``mpstat``, if the application
+includes the ``@apache-mynewt-core/mgmt/smp/smp_os`` package), statistics,
 logs, image status (not on sim), and configuration.
