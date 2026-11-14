@@ -13,7 +13,7 @@ Create a Mynewt project
 ~~~~~~~~~~~~~~~~~~~~~~~
 
 We start by creating a project space for your own application work using
-the Newt tool. We will call our project ``my_proj``.
+the Newt tool. We will call our project ``my_proj1``.
 
 ::
 
@@ -28,7 +28,6 @@ The above command created the following directory tree:
 
     ~/dev$ tree my_proj1
     my_proj1
-    ├── DISCLAIMER
     ├── LICENSE
     ├── NOTICE
     ├── README.md
@@ -46,7 +45,7 @@ The above command created the following directory tree:
             ├── pkg.yml
             └── target.yml
 
-    6 directories, 11 files
+    6 directories, 10 files
 
 Next, we need to retrieve the Mynewt repositories that our app will
 depend on. When you retrieve a repository, your project gains access to
@@ -100,15 +99,13 @@ We now have a new target:
 
 ::
 
-    ~/dev/my_proj1]$ tree targets/ble_tgt
-    targets/ble_tgt
-    ├── pkg.yml
-    └── target.yml
+    ~/dev/my_proj1$ ls targets/ble_tgt
+    pkg.yml  syscfg.yml  target.yml
 
 We need to fill out a few details in our target before it is usable. At
 a minimum, a target must specify three bits of information:
 
--  Application pacakge
+-  Application package
 -  BSP package
 -  Build profile
 
@@ -198,7 +195,7 @@ the target device to your computer and run the application with
 ::
 
     ~/dev/my_proj1$ newt run ble_tgt 0
-    App image succesfully generated: /home/me/dev/my_proj1/bin/targets/ble_tgt/app/apps/ble_app/ble_app.img
+    App image successfully generated: /home/me/dev/my_proj1/bin/targets/ble_tgt/app/apps/ble_app/ble_app.img
     <...snip...>
     Resetting target
     [Switching to Thread 57005]

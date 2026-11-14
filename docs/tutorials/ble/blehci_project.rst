@@ -46,7 +46,7 @@ skeletal Mynewt framework. Change into the newly created directory.
     Downloading project skeleton from apache/mynewt-blinky...
     Installing skeleton in blehciproj ...
     Project blehciproj  successfully created.
-    $ cd mblehciproj 
+    $ cd blehciproj
 
     $ newt upgrade
     Downloading repository mynewt-core (commit: master) ...
@@ -106,12 +106,12 @@ Then build the two targets.
 
     $ newt build nrf52_boot
     <snip>
-    Linking ~/dev/blehciproj/bin/targets/nrf52_boot/app/boot/mynewt/mynewt.elf
+    Linking ~/dev/blehciproj/bin/targets/nrf52_boot/app/@mcuboot/boot/mynewt/mynewt.elf
     Target successfully built: targets/nrf52_boot
 
     $ newt build myble2
     <snip>
-    Linking ~/dev/blehciproj/bin/targets/myble2/app/apps/blehci/blehci.elf
+    Linking ~/dev/blehciproj/bin/targets/myble2/app/@apache-mynewt-nimble/apps/blehci/blehci.elf
     Target successfully built: targets/myble2
     $
 
@@ -124,7 +124,7 @@ version number is arbitrary.
 .. code-block:: console
 
     $ newt create-image myble2 1.0.0
-    App image succesfully generated: ~/dev/blehciproj/bin/targets/myble2/app/apps/blehci/blehci.img
+    App image successfully generated: ~/dev/blehciproj/bin/targets/myble2/app/@apache-mynewt-nimble/apps/blehci/blehci.img
 
 Load the bootloader and the application image
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
