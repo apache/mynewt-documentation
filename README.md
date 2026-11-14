@@ -35,47 +35,29 @@ support. For example `` :doc: `../../newt/install/newt_mac` ``.
 
 ## Preview Changes
 
-`make clean && make docs && (cd _build/html && python -m SimpleHTTPServer 8080)`
+`make clean && make docs && (cd _build/html && python3 -m http.server 8080)`
 
 ## Setup (macOS)
-
-Note: This build toolchain is known to work on macOS 10.11.
 
 ### Prerequisites
 
 * [Homebrew](https://brew.sh/)
+* Python 3 and doxygen
 
 ```bash
-$ brew --version
-Homebrew 1.1.7
-```
-* python
-
-```bash
-$ python --version
-Python 2.7.10
-```
-* [pip](https://pip.pypa.io/en/stable/installation/)
-
-```bash
-$ pip --version
-pip 9.0.1 from /Library/Python/2.7/site-packages (python 2.7)
+$ brew install python doxygen
 ```
 
 ### Toolchain Install
 
+Install the Python packages in a virtual environment. The
+[mynewt-site](https://github.com/apache/mynewt-site) repo pins the versions
+used to build the published docs in its `requirements.txt`:
+
 ```bash
-$ git clone https://github.com/sphinx-doc/sphinx.git sphinx
-
-$ cd sphinx && sudo -E python setup.py install && cd ..
-
-$ git clone https://github.com/michaeljones/breathe.git breathe
-
-$ cd breathe && sudo -E python setup.py install && cd ..
-
-$ brew install doxygen
-
-$ sudo pip install recommonmark
+$ python3 -m venv venv
+$ . venv/bin/activate
+$ pip install -r ../mynewt-site/requirements.txt
 ```
 ## Setup (Linux)
 
@@ -131,7 +113,7 @@ version, it is time to create a versioned set.
 To preview the changes:
 ```bash
 cd mynewt-documentation/versions/vX_Y_Z/mynewt-documentation
-make clean && make docs && (cd _build/html && python -m SimpleHTTPServer 8080)
+make clean && make docs && (cd _build/html && python3 -m http.server 8080)
 ```
 
 ## Generating PDF File

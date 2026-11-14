@@ -44,6 +44,12 @@ Prerequisites:
 -  This guide uses Visual Studio Code on Windows. Visual Studio Code is
    supported on Linux and Mac OS but may have some variations in the
    keyboard shortcuts and command names for these platforms.
+-  Every ``newt build`` writes a ``compile_commands.json`` file next to
+   the application ELF (e.g.
+   ``bin/targets/<target>/app/apps/<app>/compile_commands.json``). Point
+   the C/C++ extension (``C_Cpp.default.compileCommands``) or clangd at
+   this file to get accurate code navigation and IntelliSense for the
+   exact include paths and syscfg settings of a target.
 -  You can also use the Eclipse IDE to develop Mynewt applications. See
    `hacking-mynewt-in-eclipse <https://www.codecoup.pl/blog/hacking-mynewt-in-eclipse>`__ for more
    details. On Windows platforms, you must also ensure the MinGW bash is

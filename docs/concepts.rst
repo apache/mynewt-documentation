@@ -54,10 +54,17 @@ A couple of things to note in the project definition:
 -  ``repository.apache-mynewt-core``: Defines the repository information
    for the ``apache-mynewt-core`` repository.
 
--  ``vers=1-latest``: Defines the repository version. This string will
-   use the latest stable version in the 'Master' github branch. To use
-   the latest version in the master branch, just change it to
-   ``vers=0-dev``. Note that this branch might not be stable.
+-  ``vers=1-latest``: Defines the repository version. This string
+   selects the newest 1.x release of the repository. A specific release
+   can be selected with its version number, e.g. ``vers=1.15.0``. To use
+   the latest code from the master branch, change it to ``vers=0.0.0``
+   (or its alias ``vers=0-dev``). Note that this branch might not be
+   stable.
+
+-  ``project.repositories.allowed`` and ``project.repositories.ignored``
+   (optional): Limit which repositories, including dependencies pulled
+   in by other repositories, newt downloads and uses. This is useful to
+   skip vendor SDKs for MCUs that the project does not use.
 
 Repositories are versioned collections of packages.
 
@@ -109,6 +116,7 @@ directory. Here is a sample ``pkg.yml`` file for the blinky applicaton:
         - "@apache-mynewt-core/kernel/os"
         - "@apache-mynewt-core/hw/hal"
         - "@apache-mynewt-core/sys/console"
+        - "@apache-mynewt-core/sys/log"
 
 Packages have a few features worth noting:
 
