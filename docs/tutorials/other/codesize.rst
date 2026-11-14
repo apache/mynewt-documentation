@@ -1,7 +1,7 @@
 How to Reduce Application Code Size
 ===================================
 
-Gettng your application to fit in an image slot can be challenging,
+Getting your application to fit in an image slot can be challenging,
 particularly on flash constrained hardware such as the nRF51. Below are
 some suggested system configuration settings that reduce the code size
 of your Mynewt image.
@@ -17,7 +17,7 @@ of your Mynewt image.
 +------------------------+---------------------------------------------+
 | SHELL\_TASK: 0         | Disable the interactive shell.              |
 +------------------------+---------------------------------------------+
-| SHELL\_OS\_MODULE: 0   | Disable memory management shell commands.   |
+| SHELL\_OS\_MODULE: 0   | Disable OS shell commands (tasks, mpool).   |
 +------------------------+---------------------------------------------+
 | SHELL\_CMD\_HELP: 0    | Disable help for shell commands.            |
 +------------------------+---------------------------------------------+
@@ -31,8 +31,10 @@ settings in the target ``syscfg.yml`` file and only sets the syscfg
 settings specified in the command. If you are experimenting with
 different settings to see how they affect the code size and do not want
 to reenter all the setting values in the ``newt target set`` command,
-you can use the ``newt target amend`` command. This command adds or
-updates only the settings specified in the command and does not
-overwrite other setting values. While you can also edit the target
+you can use the ``newt target amend`` command (for example
+``newt target amend <target> syscfg=LOG_LEVEL=255``). This command adds
+or updates only the settings specified in the command and does not
+overwrite other setting values. Use the ``newt size <target>`` command
+to check the resulting code size. While you can also edit the target
 ``syscfg.yml`` file directly, we recommend that you use the
 ``newt target`` commands.

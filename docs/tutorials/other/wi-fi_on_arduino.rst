@@ -4,6 +4,19 @@ Enable Wi-Fi on Arduino MKR1000
 This tutorial shows you how to enable Wi-Fi on an Arduino MKR1000 board
 and connect to a Wi-Fi network.
 
+.. warning::
+
+   This tutorial is outdated. The Arduino MKR1000 BSP, the WINC1500 Wi-Fi
+   driver and the ``winc1500_wifi`` application are not part of Apache
+   Mynewt; they live in the third-party ``runtimeco/mynewt_arduino_zero``
+   repository, which is no longer maintained. The steps and the sample
+   output below were written for Mynewt 1.7.0. With the current
+   apache-mynewt-core release the ``arduino_mkr1000`` BSP does not link
+   (it does not provide the flash device table that ``hw/hal`` now
+   requires) and the WINC1500 driver does not compile with current GCC
+   versions. Only the Arduino Zero BSP (``@apache-mynewt-core/hw/bsp/arduino_zero``)
+   and the SAMD21 MCU support are maintained in apache-mynewt-core.
+
 Prerequisites
 ~~~~~~~~~~~~~
 
