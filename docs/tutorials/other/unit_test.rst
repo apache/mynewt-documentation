@@ -65,7 +65,7 @@ package called ``time/datetime/selftest``.
 .. code-block:: console
 
     $ newt pkg new time/datetime/selftest -t unittest
-    Download package template for package type pkg.
+    Download package template for package type unittest.
     Package successfuly installed into /home/me/mynewt-core/time/datetime/selftest.
 
 We now have a test package inside ``time/datetime``:
@@ -96,17 +96,16 @@ code it will be testing, so we need to add a dependency on
 
     pkg.name: "time/datetime/selftest"
     pkg.type: unittest
-    pkg.description: "Description of your package"
+    pkg.description: "Description of your unit test package"
     pkg.author: "You <you@you.org>"
     pkg.homepage: "http://your-url.org/"
     pkg.keywords:
 
     pkg.deps:
-        - '@apache-mynewt-core/test/testutil'
-        - '@apache-mynewt-core/time/datetime'
-
-    pkg.deps.SELFTEST:
-        - '@apache-mynewt-core/sys/console/stub'
+        - "@apache-mynewt-core/test/testutil"
+        - "@apache-mynewt-core/time/datetime"
+        - "@apache-mynewt-core/sys/console/stub"
+        - "@apache-mynewt-core/sys/log/stub"
 
 While we have the ``pkg.yml`` file open, let's take a look at what newt
 filled in automatically:
@@ -117,15 +116,18 @@ filled in automatically:
 -  A test package always depends on
    ``@apache-mynewt-core/test/testutil``. The testutil library provides
    the tools necessary for verifying package behavior,
--  The ``SELFTEST`` suffix indicates that a setting should only be
-   applied when the ``newt test`` command is used.
+-  The template also adds dependencies on ``sys/console/stub`` and
+   ``sys/log/stub``.
 
-Regarding the conditional dependency on ``sys/console/stub``, the
-datetime package requires some form of console to function. In a regular
-application, the console dependency would be supplied by a higher order
-package. Because ``newt test`` runs the test package without an
-application present, the test package needs to supply all unresolved
-dependencies itself when run in self-test mode.
+Regarding the dependencies on ``sys/console/stub`` and ``sys/log/stub``,
+the packages under test require some form of console and log to
+function. In a regular application, these dependencies would be
+supplied by a higher order package. Because ``newt test`` runs the test
+package without an application present, the test package needs to
+supply all unresolved dependencies itself. If a dependency should only
+be pulled in when the package is built by ``newt test``, you can put it
+in a ``pkg.deps.SELFTEST`` section instead; the ``SELFTEST`` setting is
+only enabled when the ``newt test`` command is used.
 
 Create Your Test Suite Code
 ---------------------------

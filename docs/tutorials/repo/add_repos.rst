@@ -140,7 +140,7 @@ To add a new repo to your project, you have to complete two steps.
    previous section includes information on the field required in your
    repo descriptor.
 
--  Edit the ``project/yml`` file and add a new line to the
+-  Edit the ``project.yml`` file and add a new line to the
    ``project.repositories`` variable with the name of the repo you are
    adding.
 
@@ -251,8 +251,20 @@ It contains the following:
 -  **repo.deps** (optional) Other repos this repo depends on. For each
    branch or tag of this repo the version of the dependency to use is
    specified. ``newt`` automatically downloads these dependencies; for
-   example ``apache-mynewt-core`` pulls in ``apache-mynewt-nimble``,
-   ``mcuboot`` and ``apache-mynewt-mcumgr``.
+   example ``apache-mynewt-core`` pulls in ``apache-mynewt-nimble`` and
+   ``mcuboot``. Releases up to 1.15.0 also pull in
+   ``apache-mynewt-mcumgr``; on the master branch the mcumgr code is part
+   of apache-mynewt-core (``mgmt/mcumgr``).
+
+In addition to ``repo.deps``, a package can declare an external
+repository with a ``repository.<name>`` entry in its ``pkg.yml`` file.
+apache-mynewt-core uses this to pull in vendor SDKs and third-party
+libraries, for example ``arm-CMSIS_5``, ``nordic-nrfx``, the STM32
+``stm-cmsis_device_*`` and ``stm-stm32*_hal_driver`` repos, ``lwip``,
+``mbedtls`` and ``tinyusb``. These repos are also placed in the ``repos``
+directory by ``newt upgrade``. The optional ``project.repositories.allowed``
+and ``project.repositories.ignored`` lists in ``project.yml`` let you
+control which of these external repos are downloaded.
 
 Repo Version
 ~~~~~~~~~~~~
