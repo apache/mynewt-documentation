@@ -72,7 +72,7 @@ the following syscfg settings enabled:
 -  ``DRV2605_DRIVE_TIME``: I have no easy default for you here, it is 
    entirelay based on your purchased LRA motor. See 8.6.21, but generally
    it is computable with the equation 
-   LRA DRIVE_TIME = (0.5 × (1/fLRA * 1000) - 0.5 ms) /  0.1 ms
+   LRA DRIVE_TIME = (0.5 x (1/fLRA * 1000) - 0.5 ms) /  0.1 ms
 
 1. Run the ``newt target create`` command, from your project base
 directory, to create the target. We name the target
@@ -122,7 +122,7 @@ assign an arbitrary version (e.g. 1.0.0) to the image.
 
 
     $ newt build nrf52_drv2605_test && newt create-image nrf52_drv2605_test 1.0.0
-    App image succesfully generated: ~/dev/myproj/bin/targets/nrf52_drv2605_test/app/apps/sensors_test/sensors_test.img
+    App image successfully generated: ~/dev/myproj/bin/targets/nrf52_drv2605_test/app/@apache-mynewt-core/apps/sensors_test/sensors_test.img
 
 
 Step 3: Communicating with and Calibrating the DRV2605 device
@@ -200,7 +200,7 @@ boot if you wanted to use this same sequence every time you trigger the DRV2605 
 
     120858 compat> drv2605 load_rom 1 255 1 255 1 255 1 255
     drv2605 load_rom 1 255 1 255 1 255 1 255
-    122555 Load succeeded
+    122555 load succeeded
 
 The motor is in standby by default after a mode change, so enable it:
 
@@ -216,7 +216,7 @@ Now you can trigger those forms as many times as you want or load new forms and 
 
     122555 compat> drv2605 trigger
     drv2605 trigger
-    128806 Trigger succeeded
+    128806 trigger succeeded
 
 Conclusion
 ~~~~~~~~~~

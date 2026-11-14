@@ -51,25 +51,24 @@ initialization handler.
 Step 1: Copying the bleprph\_oic source
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1. Copy the @apache-mynewt-core/apps/bleprph\_oic to a new package. We
-name the new package **apps/bleprph\_oic\_sensor**. From your project
-base directory, run the ``newt pkg copy`` command:
+1. Copy the @apache-mynewt-core/apps/bleprph\_oic to a new package in
+your project. We name the new package **apps/bleprph\_oic\_sensor**.
+From your project base directory, run the ``newt pkg copy`` command:
 
 .. code-block:: console
 
 
-    $ newt pkg copy @apache-mynewt-core/apps/bleprph_oic @apache-mynewt-core/apps/bleprph_oic_sensor
-    Copying package @apache-mynewt-core/apps/bleprph_oic to @apache-mynewt-core/apps/bleprph_oic_sensor
+    $ newt pkg copy @apache-mynewt-core/apps/bleprph_oic apps/bleprph_oic_sensor
+    Copying package @apache-mynewt-core/apps/bleprph_oic to apps/bleprph_oic_sensor
 
 2. The newt tools creates the ``bleprph_oic_sensor`` package in the
-``~/dev/myproj/repos/apache-mynewt-core/apps/bleprph_oic_sensor``
-directory. Go to the directory to update the package ``pkg.yml`` and
-source files.
+``~/dev/myproj/apps/bleprph_oic_sensor`` directory. Go to the directory
+to update the package ``pkg.yml`` and source files.
 
 .. code-block:: console
 
 
-    $ cd repos/apache-mynewt-core/apps/bleprph_oic_sensor
+    $ cd apps/bleprph_oic_sensor
 
 Step 2: Adding Package Dependencies
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -84,9 +83,10 @@ do not need to include the ``net/oic`` package as a dependency in this
 package.
 
 .. code-block:: yaml
-   :emphasize-lines: 9, 10
+   :emphasize-lines: 10, 11
 
     pkg.deps:
+        - "@mcuboot/boot/bootutil"
         - "@apache-mynewt-core/kernel/os"
         - "@apache-mynewt-nimble/nimble/host"
         - "@apache-mynewt-nimble/nimble/host/services/gap"
@@ -107,8 +107,6 @@ Add the following setting values to ``syscfg.vals`` in the
 
 -  ``SENSOR_OIC: 1``: This setting enables OIC sensor support in the
    ``hw/sensor`` package.
--  ``OC_SERVER: 1`` : This setting enables OIC server support in the
-   ``net/oic`` package.
 -  ``FLOAT_USER: 1``: This setting enables floating pointing support in
    the encoding/tinycbor package.
 -  ``ADVERTISE_128BIT_UUID: 1`` and ``ADVERTISE_16BIT_UUID: 0``: These
@@ -117,14 +115,18 @@ Add the following setting values to ``syscfg.vals`` in the
    Apps on the iOS and Android devices only sees 128 bit UUID
    advertisements.
 
+**Note:** The ``OC_SERVER`` setting, which enables OIC server support in
+the ``net/oic`` package, must also be enabled. The bleprph\_oic
+application already sets ``OC_SERVER: 1`` in its ``syscfg.yml``, so you
+do not need to add it again.
+
 .. code-block:: yaml
-   :emphasize-lines: 4, 5, 6, 7, 8
+   :emphasize-lines: 4, 5, 6, 7
 
      syscfg.vals: 
          ...
 
          SENSOR_OIC: 1
-         OC_SERVER: 1
          FLOAT_USER: 1
          ADVERTISE_128BIT_UUID: 1
          ADVERTISE_16BIT_UUID: 0
@@ -251,7 +253,7 @@ We use the same syscfg settings from the :doc:`Enabling OIC Sensor Data
 Monitoring in the sensors\_test Application Tutorial 
 <sensor_nrf52_bno055_oic>`
 
-1. From your project base directory, run the ``newt create target``
+1. From your project base directory, run the ``newt target create``
 command to create a new target named ``nrf52_bleprph_oic_bno055``:
 
 .. code-block:: console
@@ -266,8 +268,8 @@ build\_profile variables for the target.
 .. code-block:: console
 
 
-    $ newt target set nrf52_bleprph_oic_bno055 app=@apache-mynewt-core/apps/bleprph_oic_sensor bsp=@apache-mynewt-core/hw/bsp/nordic_pca10040 build_profile=debug
-    Target targets/nrf52_bleprph_oic_bno055 successfully set target.app to @apache-mynewt-core/apps/bleprph_oic_sensor
+    $ newt target set nrf52_bleprph_oic_bno055 app=apps/bleprph_oic_sensor bsp=@apache-mynewt-core/hw/bsp/nordic_pca10040 build_profile=debug
+    Target targets/nrf52_bleprph_oic_bno055 successfully set target.app to apps/bleprph_oic_sensor
     Target targets/nrf52_bleprph_oic_bno055 successfully set target.bsp to @apache-mynewt-core/hw/bsp/nordic_pca10040
     Target targets/nrf52_bleprph_oic_bno055 successfully set target.build_profile to debug
     $

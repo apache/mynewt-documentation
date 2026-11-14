@@ -147,7 +147,7 @@ commands. The ``SENSOR_CLI`` setting, that specifies whether the
 
     $
 
-3. Run the ``newt target set`` command to enable the ``I2C_0``,  ``BNO055_OFB``, and ``BBNO055_CLI`` syscfg settings:
+3. Run the ``newt target set`` command to enable the ``I2C_0``,  ``BNO055_OFB``, and ``BNO055_CLI`` syscfg settings:
 
 .. code-block:: console
 
