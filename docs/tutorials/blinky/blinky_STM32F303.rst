@@ -57,10 +57,10 @@ Now you can install the project dependencies using:
 ::
 
     $ newt upgrade
-    Downloading repository mynewt-core (commit: master) ...
-    ...
-    apache-mynewt-core successfully upgraded to version 1.15.0
-    ...
+    Upgrading apache-mynewt-core to version 1.15.0
+    Upgrading apache-mynewt-mcumgr to version 0.7.0
+    Upgrading apache-mynewt-nimble to version 1.10.0
+    Upgrading mcuboot to version 2.1.0
 
 The STM32F3-Discovery BSP (``hw/bsp/stm32f3discovery``) is part of the
 ``apache-mynewt-core`` repository, so no additional repositories are
@@ -107,16 +107,18 @@ To build the images, use the ``newt build`` command below.
 ::
 
     $ newt build stmf3_blinky
+    Building target targets/stmf3_blinky
        ...
-    Archiving stm32f3discovery.a
-    Linking blinky.elf
-    App successfully built: ~/dev/myproj/bin/stmf3_blinky/apps/blinky/blinky.elf
+    Archiving @apache-mynewt-core_hw_bsp_stm32f3discovery.a
+       ...
+    Linking ~/dev/myproj/bin/targets/stmf3_blinky/app/apps/blinky/blinky.elf
+    Target successfully built: targets/stmf3_blinky
 
     $ newt build stmf3_boot
-    Compiling log_shell.c
-    Archiving log.a
-    Linking boot.elf
-    App successfully built: ~/dev/myproj/bin/stmf3_boot/apps/boot/boot.elf
+    Building target targets/stmf3_boot
+       ...
+    Linking ~/dev/myproj/bin/targets/stmf3_boot/app/@mcuboot/boot/mynewt/mynewt.elf
+    Target successfully built: targets/stmf3_boot
 
 Sign and create the blinky application image
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -128,8 +130,7 @@ we assign this image an arbitrary version ``1.2.3``.
 .. code-block:: console
 
     $ newt create-image stmf3_blinky 1.2.3
-    App image successfully generated: ~/dev/myproj/bin/stmf3_blinky/apps/blinky/blinky.img
-    Build manifest:~/dev/myproj/bin/stmf3_blinky/apps/blinky/manifest.json
+    App image successfully generated: ~/dev/myproj/bin/targets/stmf3_blinky/app/apps/blinky/blinky.img
 
 Configure the hardware
 ~~~~~~~~~~~~~~~~~~~~~~

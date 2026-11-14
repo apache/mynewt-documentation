@@ -50,14 +50,10 @@ Run the following commands to create a new project:
         Project myproj successfully created.
         $ cd myproj
         $ newt upgrade
-        Downloading repository mynewt-core (commit: master) ...
-        Downloading repository mynewt-nimble (commit: master) ...
-        Downloading repository mcuboot (commit: master) ...
-        Downloading repository mynewt-mcumgr (commit: master) ...
-        Making the following changes to the project:
-        apache-mynewt-core successfully upgraded to version 1.7.0
-        apache-mynewt-nimble successfully upgraded to version 1.2.0
-        mcuboot successfully upgraded to version 1.3.1
+        Upgrading apache-mynewt-core to version 1.15.0
+        Upgrading apache-mynewt-mcumgr to version 0.7.0
+        Upgrading apache-mynewt-nimble to version 1.10.0
+        Upgrading mcuboot to version 2.1.0
         $
 
 Create the Targets
@@ -118,10 +114,9 @@ Run the ``newt build nrf52_boot`` command to build the bootloader:
 
     $ newt build nrf52_boot
     Building target targets/nrf52_boot
-    Compiling repos/mcuboot/boot/bootutil/src/image_ec256.c
-    Compiling repos/mcuboot/boot/bootutil/src/image_ec.c
+    Compiling repos/mcuboot/boot/bootutil/src/image_ecdsa.c
     Compiling repos/mcuboot/boot/bootutil/src/image_rsa.c
-    Compiling repos/apache-mynewt-core/crypto/mbedtls/src/aes.c
+    Compiling repos/mbedtls/library/aes.c
     Compiling repos/mcuboot/boot/bootutil/src/loader.c
     Compiling repos/mcuboot/boot/bootutil/src/image_validate.c
     Compiling repos/mcuboot/boot/bootutil/src/bootutil_misc.c
@@ -132,7 +127,7 @@ Run the ``newt build nrf52_boot`` command to build the bootloader:
     Archiving sys_mfg.a
     Archiving sys_sysinit.a
     Archiving util_mem.a
-    Linking ~/dev/myproj/bin/targets/nrf52_boot/app/boot/mynewt/mynewt.elf
+    Linking ~/dev/myproj/bin/targets/nrf52_boot/app/@mcuboot/boot/mynewt/mynewt.elf
     Target successfully built: targets/nrf52_boot
 
 Run the ``newt build nrf52_blinky`` command to build the Blinky
@@ -142,12 +137,12 @@ application:
 
     $ newt build nrf52_blinky
     Building target targets/nrf52_blinky
-    Assembling repos/apache-mynewt-core/hw/bsp/nrf52dk/src/arch/cortex_m4/gcc_startup_nrf52_split.s
-    Compiling repos/apache-mynewt-core/hw/bsp/nrf52dk/src/sbrk.c
+    Compiling repos/apache-mynewt-core/boot/startup/src/interrupts.c
+    Assembling repos/apache-mynewt-core/boot/startup/src/arch/cortex_m4/cortex_m4_startup.s
+    Compiling apps/blinky/src/main.c
+    Compiling repos/apache-mynewt-core/hw/bsp/nordic_pca10040/src/hal_bsp.c
     Compiling repos/apache-mynewt-core/hw/cmsis-core/src/cmsis_nvic.c
     Compiling repos/apache-mynewt-core/hw/drivers/uart/uart_hal/src/uart_hal.c
-    Assembling repos/apache-mynewt-core/hw/bsp/nrf52dk/src/arch/cortex_m4/gcc_startup_nrf52.s
-    Compiling apps/blinky/src/main.c
 
         ...
 

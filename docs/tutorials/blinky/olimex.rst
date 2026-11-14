@@ -39,8 +39,10 @@ Run the following commands to create a new project:
         $ cd myproj
 
         $ newt upgrade
-        Downloading repository mynewt-core (commit: master) ...
-        apache-mynewt-core successfully upgraded to version 1.7.0
+        Upgrading apache-mynewt-core to version 1.15.0
+        Upgrading apache-mynewt-mcumgr to version 0.7.0
+        Upgrading apache-mynewt-nimble to version 1.10.0
+        Upgrading mcuboot to version 2.1.0
         $
 
 Create the Targets
@@ -78,8 +80,7 @@ Run the ``newt build boot_olimex`` command to build the bootloader:
 
     $ newt build boot_olimex
     Building target targets/boot_olimex
-    Compiling repos/mcuboot/boot/bootutil/src/image_ec256.c
-    Compiling repos/mcuboot/boot/bootutil/src/image_ec.c
+    Compiling repos/mcuboot/boot/bootutil/src/image_ecdsa.c
     Compiling repos/mcuboot/boot/bootutil/src/image_rsa.c
     Compiling bin/targets/boot_olimex/generated/src/boot_olimex-sysflash.c
 
@@ -90,7 +91,7 @@ Run the ``newt build boot_olimex`` command to build the bootloader:
     Archiving sys_mfg.a
     Archiving sys_sysinit.a
     Archiving util_mem.a
-    Linking ~/dev/myproj/bin/targets/boot_olimex/app/boot/mynewt/mynewt.elf
+    Linking ~/dev/myproj/bin/targets/boot_olimex/app/@mcuboot/boot/mynewt/mynewt.elf
     Target successfully built: targets/boot_olimex
 
 Build the Blinky Application
@@ -102,14 +103,13 @@ Run the ``newt build olimex_blinky`` command to build the blinky application:
 
     $ newt build olimex_blinky
     Building target targets/olimex_blinky
-    Assembling repos/apache-mynewt-core/hw/bsp/olimex_stm32-e407_devboard/src/arch/cortex_m4/startup_STM32F40x.s
-    Compiling repos/apache-mynewt-core/hw/drivers/uart/src/uart.c
-    Compiling repos/apache-mynewt-core/hw/cmsis-core/src/cmsis_nvic.c
-    Compiling repos/apache-mynewt-core/hw/bsp/olimex_stm32-e407_devboard/src/sbrk.c
     Compiling apps/blinky/src/main.c
-    Compiling repos/apache-mynewt-core/hw/drivers/uart/uart_hal/src/uart_hal.c
+    Compiling repos/apache-mynewt-core/boot/startup/src/interrupts.c
+    Assembling repos/apache-mynewt-core/boot/startup/src/arch/cortex_m4/cortex_m4_startup.s
     Compiling repos/apache-mynewt-core/hw/bsp/olimex_stm32-e407_devboard/src/hal_bsp.c
-    Compiling repos/apache-mynewt-core/hw/bsp/olimex_stm32-e407_devboard/src/system_stm32f4xx.c
+    Compiling repos/apache-mynewt-core/hw/cmsis-core/src/cmsis_nvic.c
+    Compiling repos/apache-mynewt-core/hw/drivers/uart/src/uart.c
+    Compiling repos/apache-mynewt-core/hw/drivers/uart/uart_hal/src/uart_hal.c
     Compiling repos/apache-mynewt-core/hw/hal/src/hal_common.c
     Compiling repos/apache-mynewt-core/hw/hal/src/hal_flash.c
 
@@ -184,8 +184,8 @@ onto the board:
 .. code-block:: console
 
     $ newt load -v boot_olimex
-    Loading bootloader
-    Load command: ~/dev/myproj/repos/apache-mynewt-core/hw/bsp/olimex_stm32-e407_devboard/olimex_stm32-e407_devboard_download.sh ~/dev/myproj/repos/apache-mynewt-core/hw/bsp/olimex_stm32-e407_devboard ~/dev/myproj/bin/targets/boot_olimex/app/boot/mynewt/mynewt
+    Loading bootloader (~/dev/myproj/bin/targets/boot_olimex/app/@mcuboot/boot/mynewt/mynewt)
+    Load command: ~/dev/myproj/repos/apache-mynewt-core/hw/scripts/download.sh ~/dev/myproj/repos/apache-mynewt-core/hw/bsp/olimex_stm32-e407_devboard bin/targets/boot_olimex/app/@mcuboot/boot/mynewt/mynewt
     Successfully loaded image.
 
 Note: If you are using Windows and get a ``no device found`` error, you
@@ -206,7 +206,7 @@ application image onto the board:
 
     $ newt load -v olimex_blinky
     Loading app image into slot 1
-    Load command: ~/dev/myproj/repos/apache-mynewt-core/hw/bsp/olimex_stm32-e407_devboard/olimex_stm32-e407_devboard_download.sh ~/dev/myproj/repos/apache-mynewt-core/hw/bsp/olimex_stm32-e407_devboard ~/dev/myproj/bin/targets/olimex_blinky/app/apps/blinky/blinky
+    Load command: ~/dev/myproj/repos/apache-mynewt-core/hw/scripts/download.sh ~/dev/myproj/repos/apache-mynewt-core/hw/bsp/olimex_stm32-e407_devboard bin/targets/olimex_blinky/app/apps/blinky/blinky
     Successfully loaded image.
 
 The LED should be blinking!
@@ -234,8 +234,7 @@ Type ``c`` to continue inside the gdb session.
 .. code-block:: console
 
         $ newt debug olimex_blinky
-        Debugging with ~/dev/myproj/hw/bsp/olimex_stm32-e407_...
-        Debugging ~/dev/myproj/project/blinky/bin/blinky/blinky.elf
+        [~/dev/myproj/repos/apache-mynewt-core/hw/bsp/olimex_stm32-e407_devboard/olimex_stm32-e407_devboard_debug.sh ~/dev/myproj/repos/apache-mynewt-core/hw/bsp/olimex_stm32-e407_devboard ~/dev/myproj/bin/targets/olimex_blinky/app/apps/blinky/blinky]
         GNU gdb (GNU Tools for ARM Embedded Processors) 7.8.0.20150604-cvs
         Copyright (C) 2014 Free Software Foundation, Inc.
         License GPLv3+: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
@@ -248,8 +247,8 @@ Type ``c`` to continue inside the gdb session.
         Info : accepting 'gdb' connection from 3333
         Info : device id = 0x10036413
         Info : flash size = 1024kbytes
-        Reset_Handler () at startup_STM32F40x.s:199
-        199     ldr    r1, =__etext
+        Reset_Handler () at repos/apache-mynewt-core/boot/startup/src/arch/cortex_m4/cortex_m4_startup.s:35
+        35          ldr     r4, =__copy_table_start__
         (gdb)
 
 If you want to erase the flash and load the image again you may use the

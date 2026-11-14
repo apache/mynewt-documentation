@@ -32,8 +32,10 @@ Run the following commands to create a new project:
         Project myproj successfully created.
         $ cd myproj
         $ newt upgrade
-        Downloading repository mynewt-core (commit: master) ...
-        apache-mynewt-core successfully upgraded to version 1.7.0
+        Upgrading apache-mynewt-core to version 1.15.0
+        Upgrading apache-mynewt-mcumgr to version 0.7.0
+        Upgrading apache-mynewt-nimble to version 1.10.0
+        Upgrading mcuboot to version 2.1.0
         $
 
 Create the Targets
@@ -90,8 +92,7 @@ Run the ``newt build stm32f4disc_boot`` command to build the bootloader:
 
     $ newt build stm32f4disc_boot
     Building target targets/stm32f4disc_boot
-    Compiling repos/mcuboot/boot/bootutil/src/image_ec.c
-    Compiling repos/mcuboot/boot/bootutil/src/image_ec256.c
+    Compiling repos/mcuboot/boot/bootutil/src/image_ecdsa.c
     Compiling repos/mcuboot/boot/bootutil/src/bootutil_misc.c
     Compiling repos/mcuboot/boot/mynewt/src/main.c
     Compiling repos/mcuboot/boot/bootutil/src/image_rsa.c
@@ -104,7 +105,7 @@ Run the ``newt build stm32f4disc_boot`` command to build the bootloader:
     Archiving sys_mfg.a
     Archiving sys_sysinit.a
     Archiving util_mem.a
-    Linking ~/dev/myproj/bin/targets/stm32f4disc_boot/app/boot/mynwet/mynewt.elf
+    Linking ~/dev/myproj/bin/targets/stm32f4disc_boot/app/@mcuboot/boot/mynewt/mynewt.elf
     Target successfully built: targets/stm32f4disc_boot
 
 Run the ``newt build stm32f4disc_blinky`` command to build the Blinky
@@ -112,13 +113,12 @@ application:
 
 .. code-block:: console
 
-    $newt build stm32f4disc_blinky
+    $ newt build stm32f4disc_blinky
     Building target targets/stm32f4disc_blinky
     Compiling apps/blinky/src/main.c
-    Compiling repos/apache-mynewt-core/hw/bsp/stm32f4discovery/src/sbrk.c
-    Compiling repos/apache-mynewt-core/hw/bsp/stm32f4discovery/src/system_stm32f4xx.c
+    Compiling repos/apache-mynewt-core/boot/startup/src/interrupts.c
+    Assembling repos/apache-mynewt-core/boot/startup/src/arch/cortex_m4/cortex_m4_startup.s
     Compiling repos/apache-mynewt-core/hw/bsp/stm32f4discovery/src/hal_bsp.c
-    Assembling repos/apache-mynewt-core/hw/bsp/stm32f4discovery/src/arch/cortex_m4/startup_STM32F40x.s
     Compiling repos/apache-mynewt-core/hw/cmsis-core/src/cmsis_nvic.c
     Compiling repos/apache-mynewt-core/hw/drivers/uart/src/uart.c
     Compiling repos/apache-mynewt-core/hw/drivers/uart/uart_hal/src/uart_hal.c
@@ -141,7 +141,7 @@ and sign the application image. You may assign an arbitrary version
 
 .. code-block:: console
 
-    $newt create-image stm32f4disc_blinky 1.0.0
+    $ newt create-image stm32f4disc_blinky 1.0.0
     App image succesfully generated: ~/dev/myproj/bin/targets/stm32f4disc_blinky/app/apps/blinky/blinky.img
 
 Connect to the Board
@@ -184,7 +184,7 @@ If you receive an error like
 ``libusb_open() failed with LIBUSB_ERROR_ACCESS``, it means that your
 ``udev`` rules are not correctly set up for this device. You can find
 some example ``udev`` rules for ST-LINK programmers
-`here <https://github.com/texane/stlink/tree/master/etc/udev/rules.d>`__.
+`here <https://github.com/stlink-org/stlink/tree/master/config/udev/rules.d>`__.
 
 Run the ``newt load stm32f4disc_blinky`` command to load the Blinky
 application image onto the board.

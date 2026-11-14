@@ -46,8 +46,10 @@ Run the following commands to create a new project:
         Project myproj successfully created.
         $ cd myproj
         $ newt upgrade
-        Downloading repository mynewt-core (commit: master) ...
-        apache-mynewt-core successfully upgraded to version 1.7.0
+        Upgrading apache-mynewt-core to version 1.15.0
+        Upgrading apache-mynewt-mcumgr to version 0.7.0
+        Upgrading apache-mynewt-nimble to version 1.10.0
+        Upgrading mcuboot to version 2.1.0
         $
 
 Arduino Zero support (the ``hw/bsp/arduino_zero`` BSP and the Atmel
@@ -114,7 +116,7 @@ Blinky application target. We name the application target
     $ newt target set arduino_blinky build_profile=debug
     Target targets/arduino_blinky successfully set target.build_profile to debug
     $ newt target set arduino_blinky syscfg=BSP_ARDUINO_ZERO_PRO=1
-    Target targets/arduino_boot successfully set target.syscfg to BSP_ARDUINO_ZERO_PRO=1
+    Target targets/arduino_blinky successfully set target.syscfg to BSP_ARDUINO_ZERO_PRO=1
     $
 
 **Note:** If you have an Arduino Zero instead of an Arduino Zero Pro
@@ -132,22 +134,20 @@ Run the ``newt build arduino_boot`` command to build the bootloader:
     Building target targets/arduino_boot
     Compiling bin/targets/arduino_boot/generated/src/arduino_boot-sysinit-app.c
     Compiling repos/mcuboot/boot/bootutil/src/image_rsa.c
-    Compiling repos/mcuboot/boot/bootutil/src/image_ec.c
-    Compiling repos/mcuboot/boot/bootutil/src/image_ec256.c
+    Compiling repos/mcuboot/boot/bootutil/src/image_ecdsa.c
     Compiling bin/targets/arduino_boot/generated/src/arduino_boot-sysflash.c
     Compiling repos/mcuboot/boot/bootutil/src/image_validate.c
     Compiling repos/mcuboot/boot/bootutil/src/bootutil_misc.c
     Compiling repos/mcuboot/boot/mynewt/src/main.c
-    Compiling repos/apache-mynewt-core/crypto/mbedtls/src/arc4.c
     Compiling repos/mcuboot/boot/bootutil/src/loader.c
-    Compiling repos/apache-mynewt-core/crypto/mbedtls/src/aes.c
+    Compiling repos/mbedtls/library/aes.c
 
           ....
 
     Archiving sys_mfg.a
     Archiving sys_sysinit.a
     Archiving util_mem.a
-    Linking ~/dev/myproj/bin/targets/arduino_boot/app/boot/mynewt/mynewt.elf
+    Linking ~/dev/myproj/bin/targets/arduino_boot/app/@mcuboot/boot/mynewt/mynewt.elf
     Target successfully built: targets/arduino_boot
 
 Build the Blinky Application
@@ -214,7 +214,7 @@ will need to erase the board.
 
     $ newt load arduino_boot -v
     Loading bootloader
-    Error: Downloading ~/dev/myproj/bin/targets/arduino_boot/boot/mynewt/mynewt.elf.bin to 0x0
+    Error: Downloading ~/dev/myproj/bin/targets/arduino_boot/app/@mcuboot/boot/mynewt/mynewt.elf.bin to 0x0
     Open On-Chip Debugger 0.9.0 (2015-11-15-05:39)
     Licensed under GNU GPL v2
     For bug reports, read
