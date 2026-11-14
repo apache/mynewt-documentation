@@ -100,93 +100,82 @@ with the JTAG debug connector on a variety of boards. A JTAG connection
 lets you debug and test embedded target devices. For more on OpenOCD go
 to http://openocd.org.
 
-OpenOCD version 0.10.0 with nrf52 support is required. A binary for this
-version is available to download for Mac OS, Linux, and Windows.
+OpenOCD version 0.12.0 or newer is recommended. It is available from the
+package manager of most operating systems and as prebuilt binaries from
+the `xPack OpenOCD <https://xpack-dev-tools.github.io/openocd-xpack/>`__
+project for Mac OS, Linux and Windows.
+
+**Note:** Depending on the board, Mynewt can also load images with other
+tools such as SEGGER J-Link, pyOCD, nrfjprog/nrfutil or
+STM32CubeProgrammer. See the ``MYNEWT_DOWNLOADER`` setting of your BSP
+and the scripts in ``repos/apache-mynewt-core/hw/scripts``.
 
 Installing OpenOCD on Mac OS
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-#.  Install latest OpenOCD from Homebrew:
+#.  Install OpenOCD from Homebrew:
 
-.. code-block:: console
+    .. code-block:: console
 
         $ brew update
-        $ brew install open-ocd --HEAD
+        $ brew install open-ocd
 
 #.  Check the OpenOCD version you are using:
 
     .. code-block:: console
 
         $ which openocd
-        /usr/local/bin/openocd
+        /opt/homebrew/bin/openocd
 
         $ openocd -v
-        Open On-Chip Debugger 0.10.0
+        Open On-Chip Debugger 0.12.0
         Licensed under GNU GPL v2
         For bug reports, read
-        http://openocd.org/doc/doxygen/bugs.html
+                http://openocd.org/doc/doxygen/bugs.html
 
-    You should see version: **0.10.0+dev-<latest#>**.
+    You should see version **0.12.0** or newer.
 
 Installing OpenOCD on Linux
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-#.  Download the `binary tarball for
-    Linux <https://github.com/runtimeco/openocd-binaries/raw/master/openocd-bin-0.10.0-Linux.tgz>`__
-
-#.  Change to the root directory:
+#.  Install OpenOCD with your distribution's package manager, e.g. on
+    Debian and Ubuntu:
 
     .. code-block:: console
 
-        $ cd /
+        $ sudo apt-get install openocd
 
-#.  Untar the tarball and install into **/usr/local/bin**. You
-    will need to replace **~/Downloads** with the directory that the
-    tarball is downloaded to.
-
-    **Note:** You must specify the -p option for the tar command.
-
-    .. code-block:: console
-
-        $ sudo tar -xpf ~/Downloads/openocd-bin-0.10.0-Linux.tgz
+    If your distribution ships an older version, download a prebuilt
+    binary from `xPack OpenOCD <https://xpack-dev-tools.github.io/openocd-xpack/>`__
+    and add its **bin** directory to your **PATH**.
 
 #.  Check the OpenOCD version you are using:
 
     .. code-block:: console
 
         $ which openocd
-        /usr/local/bin/openocd
+        /usr/bin/openocd
         $ openocd -v
-        Open On-Chip Debugger 0.10.0
+        Open On-Chip Debugger 0.12.0
         Licensed under GNU GPL v2
         For bug reports, read
-        http://openocd.org/doc/doxygen/bugs.html
+                http://openocd.org/doc/doxygen/bugs.html
 
-    You should see version: **0.10.0**.
+    You should see version **0.12.0** or newer.
 
-    If you see any of these error messages:
-
-    -  openocd: error while loading shared libraries: libhidapi-hidraw.so.0:
-       cannot open shared object file: No such file or directory
-
-    -  openocd: error while loading shared libraries: libusb-1.0.so.0:
-       cannot open shared object file: No such file or directory
-
-    run the following command to install the libraries:
-
-    .. code-block:: console
-
-        $ sudo apt-get install libhidapi-dev:i386
+    To access debug probes as a regular user you may need to install the
+    udev rules shipped with OpenOCD (``60-openocd.rules``) into
+    ``/etc/udev/rules.d``.
 
 Installing OpenOCD on Windows
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-#.  Download the `binary zip file for
-    Windows <https://github.com/runtimeco/openocd-binaries/raw/master/openocd-0.10.0.zip>`__.
+#.  Download the Windows zip file from
+    `xPack OpenOCD <https://xpack-dev-tools.github.io/openocd-xpack/>`__.
 
-#.  Extract into the **C:\\openocd-0.10.0** folder.
+#.  Extract it into the **C:\\openocd** folder.
 
-#.  Add the path: **C:\\openocd-0.10.0\\bin** to your Windows User
+#.  Add the path: **C:\\openocd\\bin** to your Windows User
     **Path** environment variable. Note: You must add **bin** to the path.
 
 #.  Check the OpenOCD version you are using. Open a new MinGW
@@ -198,14 +187,14 @@ Installing OpenOCD on Windows
     .. code-block:: console
 
         $ which openocd
-        /c/openocd-0.10.0/bin/openocd
+        /c/openocd/bin/openocd
         $ openocd -v
-        Open On-Chip Debugger 0.10.0
+        Open On-Chip Debugger 0.12.0
         Licensed under GNU GPL v2
         For bug reports, read
                 http://openocd.org/doc/doxygen/bugs.html
 
-    You should see version: **0.10.0**.
+    You should see version **0.12.0** or newer.
 
 Installing SEGGER J-Link
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
