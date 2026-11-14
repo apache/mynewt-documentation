@@ -92,6 +92,15 @@ application, you must initialize all the fields in the sensor
 configuration data structure even if you are not changing the default
 values.
 
+**Note:** The sensors\_test application is part of the apache-mynewt-core
+repository, so the file is located at
+``repos/apache-mynewt-core/apps/sensors_test/src/main.c`` in your project.
+Any change you make there is overwritten when you upgrade the repository.
+If you want to keep your changes, copy the application into the ``apps``
+directory of your project first (for example,
+``cp -r repos/apache-mynewt-core/apps/sensors_test apps/``) and run
+``newt target set nrf52_bno055_test app=apps/sensors_test``.
+
 Step 1: Adding the Sensor Device Driver Header File
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -228,8 +237,8 @@ Step 6: Loading the New Image and Rebooting the Device
 Run the ``newt load nrf52_bno055_test`` command and power the device OFF
 and On.
 
-Step 7: Verifing the Sensor is Configured with the New Values
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Step 7: Verifying the Sensor is Configured with the New Values
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 
 Start a terminal emulator, and run the ``sensor list`` command to verify

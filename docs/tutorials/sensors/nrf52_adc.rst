@@ -123,11 +123,11 @@ Create two targets - one for the bootloader and one for the nrf52 board.
     $ newt target set nrf52_boot build_profile=optimized
 
     $ newt target show
-    targets nrf52_adc
+    targets/nrf52_adc
         app=apps/nrf52_adc
         bsp=@apache-mynewt-core/hw/bsp/nordic_pca10040
         build_profile=debug
-    targets nrf52_boot
+    targets/nrf52_boot
         app=@mcuboot/boot/mynewt
         bsp=@apache-mynewt-core/hw/bsp/nordic_pca10040
         build_profile=optimized
@@ -141,20 +141,20 @@ Build the Target Executables
 .. code-block:: console
 
     $ newt build nrf52_boot
+    Building target targets/nrf52_boot
     ...
-    Compiling boot.c
-    Archiving boot.a
-    Linking boot.elf
-    App successfully built: ~/dev/myadc/bin/nrf52_boot/boot/mynewt/mynewt.elf
+    Linking ~/dev/myadc/bin/targets/nrf52_boot/app/@mcuboot/boot/mynewt/mynewt.elf
+    Target successfully built: targets/nrf52_boot
 
 .. code-block:: console
 
-    $ newt build nrf52_adc 
-    ... 
-    Compiling main.c 
-    Archiving nrf52_adc.a
-    Linking nrf52_adc.elf 
-    App successfully built: ~/dev/myadc/bin/nrf52\_adc/apps/nrf52_adc/nrf52_adc.elf
+    $ newt build nrf52_adc
+    Building target targets/nrf52_adc
+    ...
+    Compiling apps/nrf52_adc/src/main.c
+    Archiving apps_nrf52_adc.a
+    Linking ~/dev/myadc/bin/targets/nrf52_adc/app/apps/nrf52_adc/nrf52_adc.elf
+    Target successfully built: targets/nrf52_adc
 
 
 Sign and Create the ``nrf52_adc`` Application Image
@@ -167,8 +167,7 @@ version (e.g. 1.0.0) to the image.
 .. code-block:: console
 
     $ newt create-image nrf52_adc 1.0.0
-    App image successfully generated: ~/dev/myadc/bin/nrf52_adc/apps/nrf52_adc/nrf52_adc.img
-    Build manifest: ~/dev/myadc/bin/nrf52_adc/apps/nrf52_adc/manifest.json
+    App image successfully generated: ~/dev/myadc/bin/targets/nrf52_adc/app/apps/nrf52_adc/nrf52_adc.img
 
 Connect the Board
 ~~~~~~~~~~~~~~~~~
@@ -516,32 +515,38 @@ update the includes, and add a task for our ADC sampling.
     struct os_task adc_task;
     bssnz_t os_stack_t adc_stack[ADC_STACK_SIZE];
 
-Next we'll need to initialize the task ``event_q`` so we'll add the
-highlighted code to ``mynewt_main()`` as shown below. You can also change the name of your Bluetooth device in ``ble_svc_gap_device_name_set``:
+Next we'll need to initialize the task ``event_q`` and create the task,
+so we'll add the highlighted code to ``mynewt_main()`` as shown below.
+The bleprph app sets its Bluetooth device name with the
+``BLE_SVC_GAP_DEVICE_NAME`` syscfg setting (``nimble-bleprph``). We also
+add a call to ``ble_svc_gap_device_name_set()`` to change the name of
+our device to ``nimble-adc``:
 
 .. code-block:: c
-
-    /* Set the default device name. */
-    rc = ble_svc_gap_device_name_set("nimble-adc");
-    assert(rc == 0);
+   :emphasize-lines: 5-7, 11-19
 
     #if MYNEWT_VAL(BLEPRPH_LE_PHY_SUPPORT)
-      phy_init();
+        phy_init();
     #endif
 
-    conf_load();
+        /* Set the default device name. */
+        rc = ble_svc_gap_device_name_set("nimble-adc");
+        assert(rc == 0);
 
-    /* Initialize adc sensor task eventq */
-    os_eventq_init(&adc_evq);
+        conf_load();
 
-    /* Create the ADC reader task.
-     * All sensor operations are performed in this task.
-     */
-    os_task_init(&adc_task, "sensor", adc_task_handler,
-            NULL, ADC_TASK_PRIO, OS_WAIT_FOREVER,
-            adc_stack, ADC_STACK_SIZE);
+        /* Initialize adc sensor task eventq */
+        os_eventq_init(&adc_evq);
 
-We'll need that ``adc_task_handler()`` function to exist, and that's where
+        /* Create the ADC reader task.
+         * All sensor operations are performed in this task.
+         */
+        os_task_init(&adc_task, "sensor", adc_task_handler,
+                NULL, ADC_TASK_PRIO, OS_WAIT_FOREVER,
+                adc_stack, ADC_STACK_SIZE);
+
+We'll need that ``adc_task_handler()`` function to exist (add it above
+``mynewt_main()``), and that's where
 we'll initialize the ADC Device and set the event handler. In the task's
 while() loop, we'll just make a call to``adc_sample()`` to cause the ADC
 driver to sample the adc device.
@@ -631,7 +636,7 @@ service and the characteristics in that service in ``bleprph.h`` in the
     #define ADC_SNS_TYPE          0xDEAD
     #define ADC_SNS_STRING "eTape Liquid Level Sensor"
     #define ADC_SNS_VAL           0xBEAD
-    uint16_t gatt_adc_val;
+    extern uint16_t gatt_adc_val;
 
 The first is the UUID of the service, followed by the 2 characteristics
 we are going to offer. The first characteristic is going to advertise
@@ -643,11 +648,30 @@ order to get constantly-updated values.
 **Note:** You can choose any valid Characteristic UUIDs to go here.
 We're using these values for illustrative purposes only.
 
-The value that we'll be updating is also defined here as
-``gatt_adc_val``.
+The value that we'll be updating is also declared here as
+``gatt_adc_val``. Because ``bleprph.h`` is included by several source
+files, the header only declares the variable as ``extern``. Define it
+in ``gatt_svr.c``, for example below the
+``gatt_svr_sec_test_static_val`` variable:
 
-If we then go look at ``gatt_svr.c`` we can see the structure of the
-service and characteristic offering that we set up:
+.. code-block:: c
+
+    uint16_t gatt_adc_val;
+
+In ``gatt_svr.c``, add a forward declaration of the
+``gatt_svr_sns_access()`` access callback (we implement it below) next to
+the existing ``gatt_svr_chr_access_sec_test()`` declaration, because the
+service definition refers to it:
+
+.. code-block:: c
+
+    static int
+    gatt_svr_sns_access(uint16_t conn_handle, uint16_t attr_handle,
+                        struct ble_gatt_access_ctxt *ctxt,
+                        void *arg);
+
+Then add the new service to the ``gatt_svr_svcs[]`` array so that the
+structure of the service and characteristic offering looks like this:
 
 .. code-block:: c
 
@@ -698,7 +722,8 @@ Peripheral <../ble/bleprph/bleprph>` tutorial earlier. We're just
 adding another Service, with 2 new Characteristics, to that application.
 
 We'll need to fill in the function that will be called for this service,
-``gatt_svr_sns_access`` next so that the service knows what to do.
+``gatt_svr_sns_access`` next so that the service knows what to do. Add it
+below the ``gatt_svr_chr_write()`` function, which it uses:
 
 .. code-block:: c
 

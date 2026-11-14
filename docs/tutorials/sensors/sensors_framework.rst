@@ -6,7 +6,7 @@ Sensor Tutorials Overview
    
    Enable an Off-Board Sensor in an Existing Application <sensor_nrf52_bno055>
    Change the Default Configuration For a Sensor <sensor_offboard_config>
-   Develope an Application for an Onboard Sensor <sensor_thingy_lis2dh12_onb>
+   Develop an Application for an Onboard Sensor <sensor_thingy_lis2dh12_onb>
    Enable OIC Sensor Data Monitoring <sensor_oic_overview>
    
 
@@ -57,6 +57,13 @@ If you would like to contribute or modify the Mynewt Smart Device
 Controller App, see the `Android Sensor
 source <https://github.com/runtimeco/android_sensor>`__ and `iOS Sensor
 source <https://github.com/runtimeco/iOS_oic>`__ on github.
+
+**Note:** The Mynewt Smart Device Controller apps were developed by a
+third party and are no longer maintained. They may not be available in
+the app stores and the source repositories have not been updated for
+current versions of Android and iOS. A generic BLE GATT explorer app
+(for example nRF Connect) can still be used to verify that the device
+advertises and exposes the OIC GATT service.
 
 Prerequisites
 ~~~~~~~~~~~~~
