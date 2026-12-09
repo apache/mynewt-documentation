@@ -75,3 +75,31 @@ Alternatives to ``cmsis_nvic.c``
 
 **A**: Those functions are in the ``core_cmX.h`` files from the CMSIS_5 repository, which ``hw/cmsis-core`` pulls in
 as an external repository (``repos/arm-CMSIS_5/CMSIS/Core/Include``).
+
+Implicit Declaration of ``strtok_r()``, ``asprintf()`` or ``strcasecmp()``
+-----------------------------------------------------------------------------
+
+**Q**: My code fails to build with ``implicit declaration of function 'strtok_r'`` (or ``asprintf``,
+``strsep``, ``strcasecmp``...) although the function is in the C library. Why?
+
+**A**: Mynewt compiles C code with ``-std=c11``. In this strict mode the C library headers only declare
+functions defined by ISO C, both with the default baselibc and with newlib nano (``LIBC: nano``). POSIX, BSD and
+GNU extensions are declared only when a feature test macro is defined at the top of the source file, before
+any ``#include``:
+
+-  ``#define _POSIX_C_SOURCE 200809L`` for POSIX functions such as ``strtok_r()`` or ``strdup()``,
+-  ``#define _DEFAULT_SOURCE`` for BSD functions such as ``strsep()``,
+-  ``#define _GNU_SOURCE`` for GNU extensions such as ``asprintf()`` (it also enables all of the above).
+
+``strcasecmp()`` and ``strncasecmp()`` are declared in ``<strings.h>``, so include that header instead of
+relying on ``<string.h>``.
+
+Choosing the C Library
+----------------------
+
+**Q**: Which C library does Mynewt use, and can I change it?
+
+**A**: The ``LIBC`` setting selects the C library. The default is ``baselibc``, a small library maintained in
+``@apache-mynewt-core/libc/baselibc``. Set ``LIBC: nano`` to use newlib nano that comes with the Arm GCC
+toolchain instead. If several tasks allocate memory from the heap, set ``LIBC_THREAD_SAFE_HEAP_ALLOCATION: 1``
+to protect ``malloc()`` and ``free()`` with a mutex; this works with both libraries.
