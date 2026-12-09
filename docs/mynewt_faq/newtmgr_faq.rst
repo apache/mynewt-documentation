@@ -97,3 +97,28 @@ above workarounds.
 
 **Note:** Current versions of newtmgr no longer send the erase command by default (the ``-e``/``--noerase`` option
 defaults to true), so the ``-e`` option is only needed with older newtmgr versions.
+
+Managing a Device over an IP Network
+------------------------------------
+
+**Q**: My device has a network connection. Can I use newtmgr over IP instead of BLE or serial?
+
+**A**: Yes. Add the SMP UDP transport to your application or target ``pkg.yml``, together with a socket
+provider such as lwIP (``@apache-mynewt-core/net/ip/lwip_mn``) on hardware with a network interface, or
+``@apache-mynewt-core/net/ip/native_sockets`` for the native simulator:
+
+.. code-block:: yaml
+
+  pkg.deps:
+      - "@apache-mynewt-core/mgmt/smp/transport/smp_udp"
+
+The device then listens for SMP requests on UDP port 1337 (``SMP_UDP_PORT``). IPv4 is enabled by default;
+use ``SMP_UDP_IPV6: 1`` to listen on IPv6 as well. Talk to it with the ``udp`` connection type and the
+device address and port as the connection string:
+
+.. code-block:: console
+
+  $ newtmgr --conntype udp --connstring 192.168.1.10:1337 echo hello
+  hello
+
+**Note:** The UDP transport has no authentication or encryption. Use it only on trusted networks.
