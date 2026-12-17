@@ -40,10 +40,9 @@ Run the following commands to create a new project:
         Project blinky-pinetime successfully created.
         $ cd blinky-pinetime
         $ newt upgrade
-        Upgrading apache-mynewt-core to version 1.15.0
-        Upgrading apache-mynewt-mcumgr to version 0.7.0
-        Upgrading apache-mynewt-nimble to version 1.10.0
-        Upgrading mcuboot to version 2.1.0
+        Upgrading apache-mynewt-core to version 1.16.0
+        Upgrading apache-mynewt-nimble to version 1.11.0
+        Upgrading mcuboot to version 2.5.0
         $
 
 Create the Targets

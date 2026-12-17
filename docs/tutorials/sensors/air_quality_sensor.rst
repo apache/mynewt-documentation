@@ -46,7 +46,7 @@ Your ``project.yml`` file should look like this:
         #
         repository.apache-mynewt-core:
             type: github
-            vers: 1.15.0
+            vers: 1.16.0
             user: apache
             repo: mynewt-core
 

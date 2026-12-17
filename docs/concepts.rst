@@ -56,7 +56,7 @@ A couple of things to note in the project definition:
 
 -  ``vers=1-latest``: Defines the repository version. This string
    selects the newest 1.x release of the repository. A specific release
-   can be selected with its version number, e.g. ``vers=1.15.0``. To use
+   can be selected with its version number, e.g. ``vers=1.16.0``. To use
    the latest code from the master branch, change it to ``vers=0.0.0``
    (or its alias ``vers=0-dev``). Note that this branch might not be
    stable.
