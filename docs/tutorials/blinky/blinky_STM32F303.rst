@@ -57,10 +57,9 @@ Now you can install the project dependencies using:
 ::
 
     $ newt upgrade
-    Upgrading apache-mynewt-core to version 1.15.0
-    Upgrading apache-mynewt-mcumgr to version 0.7.0
-    Upgrading apache-mynewt-nimble to version 1.10.0
-    Upgrading mcuboot to version 2.1.0
+    Upgrading apache-mynewt-core to version 1.16.0
+    Upgrading apache-mynewt-nimble to version 1.11.0
+    Upgrading mcuboot to version 2.5.0
 
 The STM32F3-Discovery BSP (``hw/bsp/stm32f3discovery``) is part of the
 ``apache-mynewt-core`` repository, so no additional repositories are

@@ -46,10 +46,9 @@ Run the following commands to create a new project:
         Project myproj successfully created.
         $ cd myproj
         $ newt upgrade
-        Upgrading apache-mynewt-core to version 1.15.0
-        Upgrading apache-mynewt-mcumgr to version 0.7.0
-        Upgrading apache-mynewt-nimble to version 1.10.0
-        Upgrading mcuboot to version 2.1.0
+        Upgrading apache-mynewt-core to version 1.16.0
+        Upgrading apache-mynewt-nimble to version 1.11.0
+        Upgrading mcuboot to version 2.5.0
         $
 
 Arduino Zero support (the ``hw/bsp/arduino_zero`` BSP and the Atmel

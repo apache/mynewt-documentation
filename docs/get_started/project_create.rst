@@ -136,7 +136,7 @@ a release points at that release, for example:
 
     repository.apache-mynewt-core:
         type: github
-        vers: 1.15.0
+        vers: 1.16.0
         user: apache
         repo: mynewt-core
 
@@ -162,27 +162,29 @@ progress.
 .. code-block:: console
 
     $ newt upgrade
-    Upgrading apache-mynewt-core to version 1.15.0
-    Upgrading apache-mynewt-mcumgr to version 0.7.0
-    Upgrading apache-mynewt-nimble to version 1.10.0
-    Upgrading mcuboot to version 2.1.0
+    Upgrading apache-mynewt-core to version 1.16.0
+    Upgrading apache-mynewt-nimble to version 1.11.0
+    Upgrading mcuboot to version 2.5.0
 
 View the core of the Apache Mynewt OS that is downloaded into your local
 directory.
 
 (The actual output depends on the version you upgraded to; the listing
-below is from release 1.15.0)
+below is from release 1.16.0)
 
 .. code-block:: console
 
     $ tree -L 2 repos/apache-mynewt-core/
     repos/apache-mynewt-core/
+    |-- AGENTS.md
     |-- CODING_STANDARDS.md
     |-- Doxyfile
     |-- LICENSE
     |-- NOTICE
     |-- README.md
     |-- RELEASE_NOTES.md
+    |-- SECURITY.md
+    |-- THREAT_MODEL.md
     |-- apps
     |   |-- bleprph_oic
     |   |-- blesplit
@@ -194,6 +196,7 @@ below is from release 1.15.0)
     |   |-- buzzer
     |   |-- coremark
     |   |-- crypto_test
+    |   |-- eventq_task
     |   |-- ffs2native
     |   |-- flash_loader
     |   |-- fs_test
@@ -204,19 +207,24 @@ below is from release 1.15.0)
     |   |-- lorashell
     |   |-- lvgl_demo
     |   |-- metrics
+    |   |-- mqtt_sample
     |   |-- nanopb_simple_spi
     |   |-- ocf_sample
+    |   |-- omp_svr
     |   |-- osdp_sample
     |   |-- pwm_test
     |   |-- rust_blinky
     |   |-- sensors_test
     |   |-- slinky
     |   |-- slinky_oic
+    |   |-- smp_svr
     |   |-- spitest
     |   |-- splitty
     |   |-- testbench
     |   |-- timtest
-    |   `-- trng_test
+    |   |-- trng_test
+    |   |-- usb_headset
+    |   `-- usb_net
     |-- boot
     |   |-- split
     |   |-- split_app
@@ -230,7 +238,7 @@ below is from release 1.15.0)
     |   |-- arm-none-eabi-m7
     |   |-- gdbmacros
     |   |-- riscv-none-embed
-    |   |-- riscv64-unknown-elf-sifive
+    |   |-- riscv64-unknown-elf
     |   |-- sim
     |   |-- sim-armv7
     |   `-- xc32
@@ -283,6 +291,7 @@ below is from release 1.15.0)
     |-- mgmt
     |   |-- image_header
     |   |-- imgmgr
+    |   |-- mcumgr
     |   |-- mgmt
     |   |-- newtmgr
     |   |-- oicmgr
@@ -329,6 +338,11 @@ below is from release 1.15.0)
     |   |-- datetime
     |   |-- timepersist
     |   `-- timesched
+    |-- tools
+    |   |-- README.md
+    |   |-- mynewt-format-setup.sh
+    |   |-- mynewt-format.py
+    |   `-- mynewt_style
     |-- util
     |   |-- bit_set
     |   |-- cbmem
@@ -343,12 +357,13 @@ below is from release 1.15.0)
     |   |-- ring_buffer
     |   |-- rwlock
     |   |-- scfg
+    |   |-- static_task
     |   |-- stream
     |   |-- streamer
     |   `-- taskpool
     `-- version.yml
 
-    154 directories, 16 files
+    165 directories, 22 files
 
 Testing the Project Packages
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -391,6 +406,10 @@ the ``apache-mynewt-core`` repo:
     Passed tests: [sys/config/selftest-fcb sys/config/selftest-fcb2 sys/config/selftest-nffs]
     All tests passed
 
+**Note:** The ``selftest-nffs`` test prints warnings that NFFS settings are
+deprecated. They are expected: NFFS is deprecated since release 1.16.0 and is
+still tested until it is removed.
+
 **Note:** If you installed gcc using homebrew on your Mac, make sure
 the compiler.yml configuration specifies the installed gcc version (see
 :doc:`native_install/native_tools`).
@@ -420,7 +439,7 @@ repositories in your project; the output below is from the master branch.
 
     Linking ~/dev/myproj/bin/targets/unittest/boot_boot_serial_test/app/@mcuboot/boot/boot_serial/test/@mcuboot_boot_boot_serial_test.elf
     Executing test: ~/dev/myproj/bin/targets/unittest/boot_boot_serial_test/app/@mcuboot/boot/boot_serial/test/@mcuboot_boot_boot_serial_test.elf
-    Passed tests: [crypto/mbedtls/selftest encoding/base62/selftest encoding/base64/selftest encoding/cborattr/test encoding/json/selftest encoding/tinycbor/test fs/fcb/selftest fs/fcb2/selftest fs/fs/selftest fs/nffs/selftest hw/drivers/flash/enc_flash/selftest hw/drivers/trng/trng_sw/selftest hw/sensor/selftest kernel/os/selftest libc/baselibc/selftest mgmt/mcumgr/mgmt/selftest net/ip/mn_socket/selftest net/mqtt/coremqtt/selftest net/oic/selftest sys/config/selftest-fcb sys/config/selftest-fcb2 sys/config/selftest-nffs sys/flash_map/selftest sys/log/full/selftest/align1 sys/log/full/selftest/align1_imghash sys/log/full/selftest/align2 sys/log/full/selftest/align4 sys/log/full/selftest/align8 sys/log/full/selftest/fcb2_align1 sys/log/full/selftest/fcb2_bookmarks sys/log/full/selftest/fcb2_watermarks sys/log/full/selftest/fcb_bookmarks sys/log/full/selftest/fcb_bookmarks_mixed sys/log/full/selftest/perlogidx sys/log/modlog/selftest sys/shell/selftest util/cbmem/selftest util/debounce/selftest util/rwlock/selftest nimble/controller/test nimble/host/audio/test nimble/host/test boot/boot_serial/test]
+    Passed tests: [crypto/mbedtls/selftest encoding/base62/selftest encoding/base64/selftest encoding/cborattr/test encoding/json/selftest encoding/tinycbor/test fs/fcb/selftest fs/fcb2/selftest fs/fs/selftest fs/nffs/selftest hw/drivers/flash/enc_flash/selftest hw/drivers/trng/trng_sw/selftest hw/sensor/selftest kernel/os/selftest libc/baselibc/selftest mgmt/mcumgr/mgmt/selftest net/ip/mn_socket/selftest net/mqtt/coremqtt/selftest net/oic/selftest sys/config/selftest-fcb sys/config/selftest-fcb2 sys/config/selftest-nffs sys/flash_map/selftest sys/log/full/selftest/align1 sys/log/full/selftest/align1_imghash sys/log/full/selftest/align2 sys/log/full/selftest/align4 sys/log/full/selftest/align8 sys/log/full/selftest/fcb2_align1 sys/log/full/selftest/fcb2_bookmarks sys/log/full/selftest/fcb2_watermarks sys/log/full/selftest/fcb_bookmarks sys/log/full/selftest/fcb_bookmarks_mixed sys/log/full/selftest/perlogidx sys/log/modlog/selftest sys/log/modlog/selftest/static sys/shell/selftest util/cbmem/selftest util/debounce/selftest util/rwlock/selftest nimble/controller/test nimble/host/audio/test nimble/host/test boot/boot_serial/test]
     All tests passed
 
 Building and Running the Simulated Blinky Application
