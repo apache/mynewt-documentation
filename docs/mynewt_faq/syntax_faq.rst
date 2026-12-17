@@ -15,9 +15,10 @@ How do I resolve the issue? I'm aware Mynewt uses baselibc - does it even suppor
 by default.  To enable it, set the following syscfg setting to 1 in your
 target: ``FLOAT_USER``
 
-However, baselibc's float printf support is a bit limited.  In particular, it
-ignores precision specifiers and always prints three digits after the
-decimal point.
+Baselibc's float formatting is limited: it prints three digits after the
+decimal point unless a precision is given (e.g. ``%.2f``), supports at most
+nine decimal digits and truncates instead of rounding. Releases before
+1.16.0 ignored the precision and always printed three digits.
 
 Ending the Delay of a Task Blocking a Call Early
 ------------------------------------------------
@@ -59,7 +60,8 @@ Leading Zeros Format in ``printf``
 
 outputting "05" instead of as for me now: "2d" ?
 
-**A**: ``console_printf("%02d", 5);``
+**A**: Use ``console_printf("%02d", 5);``. Since release 1.16.0 baselibc also honors the precision, so
+``console_printf("%.2d", 5);`` prints "05" as well. Earlier releases ignored it.
 
 Mynewt Equivalent of UNIX ``sleep(3)``
 --------------------------------------

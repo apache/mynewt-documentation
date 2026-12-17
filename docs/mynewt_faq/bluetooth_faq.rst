@@ -69,7 +69,7 @@ I found bt_mesh_provision, but the comment there seems to indicate that this is 
   
 **A**: No. The mesh implementation persists its state (including keys) in the system configuration (``sys/config``)
 storage when the ``BLE_MESH_SETTINGS`` setting is enabled (it is enabled by default). Make sure the application uses
-a persistent ``sys/config`` backend (e.g. FCB or NFFS). For reference, the code that persists and restores security
+a persistent ``sys/config`` backend (e.g. FCB or littlefs). For reference, the code that persists and restores security
 material for (non-mesh) Bluetooth is in ``nimble/host/store/config/src/ble_store_config.c`` in the mynewt-nimble repository.
 
 L2CAP Connection

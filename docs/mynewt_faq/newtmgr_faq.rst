@@ -95,6 +95,14 @@ erase command. When newtmgr was changed in versions 1.2 and 1.3, the serial boot
 newtmgr is not compatible with an older version of the boot loader (which your board will probably ship with) without the 
 above workarounds.
 
+Over serial, newtmgr waits 20 ms before each fragment of a packet for devices with small receive buffers,
+which makes uploads slow. If your device keeps up, newtmgr 1.16.0 and newer can turn the delay off with the
+``frag_delay`` key (in milliseconds), which makes image uploads many times faster:
+
+.. code-block:: console
+
+  $ newtmgr --conntype serial --connstring 'dev=/dev/ttyUSB0,frag_delay=0' image upload <image-path>
+
 **Note:** Current versions of newtmgr no longer send the erase command by default (the ``-e``/``--noerase`` option
 defaults to true), so the ``-e`` option is only needed with older newtmgr versions.
 
