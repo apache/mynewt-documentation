@@ -44,12 +44,12 @@ apache-mynewt-core:
     repo.versions:
         "0.0.0": "master"
         ...
-        "1.15.0": "mynewt_1_15_0_tag"
-        "0-latest": "1.15.0"
-        "1-latest": "1.15.0"
+        "1.16.0": "mynewt_1_16_0_tag"
+        "0-latest": "1.16.0"
+        "1-latest": "1.16.0"
         "0-dev": "0.0.0"       # master
         ...
-        "1.15-latest": "1.15.0"
+        "1.16-latest": "1.16.0"
 
 It contains the following:
 
@@ -158,12 +158,12 @@ apache-mynewt-nimble as follows:
             vers:
                 master: 0-dev
                 ...
-                mynewt_1_14_0_tag: 1.9.0
                 mynewt_1_15_0_tag: 1.10.0
+                mynewt_1_16_0_tag: 1.11.0
 
 This tells Newt that when the ``master`` branch of apache-mynewt-core is
 used, the ``0-dev`` version of apache-mynewt-nimble is required, and
-when the ``mynewt_1_15_0_tag`` tag is used, version ``1.10.0`` of
+when the ``mynewt_1_16_0_tag`` tag is used, version ``1.11.0`` of
 apache-mynewt-nimble is required.
 
 Dependencies are resolved recursively by the newt tool, and every

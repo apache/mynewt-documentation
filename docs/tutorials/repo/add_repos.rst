@@ -214,14 +214,14 @@ apache-mynewt-core:
     repo.versions:
         "0.0.0": "master"
         ...
-        "1.14.0": "mynewt_1_14_0_tag"
         "1.15.0": "mynewt_1_15_0_tag"
+        "1.16.0": "mynewt_1_16_0_tag"
 
-        "0-latest": "1.15.0"
-        "1-latest": "1.15.0"
+        "0-latest": "1.16.0"
+        "1-latest": "1.16.0"
         "0-dev": "0.0.0"       # master
         ...
-        "1.15-latest": "1.15.0"
+        "1.16-latest": "1.16.0"
 
     repo.newt_compatibility:
         ...
@@ -234,7 +234,7 @@ apache-mynewt-core:
             vers:
                 master: 0-dev
                 ...
-                mynewt_1_15_0_tag: 1.10.0
+                mynewt_1_16_0_tag: 1.11.0
         ...
 
 It contains the following:
@@ -253,8 +253,8 @@ It contains the following:
    specified. ``newt`` automatically downloads these dependencies; for
    example ``apache-mynewt-core`` pulls in ``apache-mynewt-nimble`` and
    ``mcuboot``. Releases up to 1.15.0 also pull in
-   ``apache-mynewt-mcumgr``; on the master branch the mcumgr code is part
-   of apache-mynewt-core (``mgmt/mcumgr``).
+   ``apache-mynewt-mcumgr``; since 1.16.0 the mcumgr code is part of
+   apache-mynewt-core (``mgmt/mcumgr``).
 
 In addition to ``repo.deps``, a package can declare an external
 repository with a ``repository.<name>`` entry in its ``pkg.yml`` file.
@@ -305,7 +305,7 @@ the version number and stability value. For example:
 -  ``1.2-dev`` -- The development version from 1.2
 -  ``1.1.1`` -- a specific version 1.1.1
 -  ``<commit>-commit`` -- a specific git commit hash, tag or branch, e.g.
-   ``mynewt_1_15_0_tag-commit``
+   ``mynewt_1_16_0_tag-commit``
 
 You cannot specify a stability string with a fully numbered version,
 e.g.
